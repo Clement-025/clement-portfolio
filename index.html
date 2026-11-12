@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clement Sahaya Raj | Full Stack Software Engineer</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slateDark: '#0f172a',
+            slateCard: '#1e293b',
+            cyanAccent: '#38bdf8',
+            indigoAccent: '#818cf8',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#0f172a] text-slate-200 font-sans antialiased selection:bg-sky-400/30 selection:text-sky-200 overflow-x-hidden">
+
+  <!-- Ambient Background Glow Orbs -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/3 -right-40 w-[30rem] h-[30rem] bg-indigo-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#0f172a]/80 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-slate-950 font-mono font-bold text-sm shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
+          CSR
+        </div>
+        <span class="font-semibold text-slate-100 tracking-tight hidden sm:inline">Clement<span class="text-sky-400">.dev</span></span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#skills" class="hover:text-sky-400 transition-colors">Skills</a>
+        <a href="#experience" class="hover:text-sky-400 transition-colors">Experience</a>
+        <a href="#projects" class="hover:text-sky-400 transition-colors">Projects</a>
+        <a href="#education" class="hover:text-sky-400 transition-colors">Education &amp; Awards</a>
+        <a href="#contact" class="hover:text-sky-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <button onclick="openResumeModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 text-sky-400 border border-slate-700/80 text-xs sm:text-sm font-medium transition-all shadow-sm hover:shadow-sky-500/10">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>Resume</span>
+        </button>
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/80">
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#0f172a]/95 backdrop-blur-lg border-b border-slate-800 px-4 pt-3 pb-5 space-y-2">
+      <a href="#skills" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-sky-400 text-sm font-medium">Technical Skills</a>
+      <a href="#experience" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-sky-400 text-sm font-medium">Experience</a>
+      <a href="#projects" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-sky-400 text-sm font-medium">Selected Projects</a>
+      <a href="#education" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-sky-400 text-sm font-medium">Education &amp; Awards</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-sky-400 text-sm font-medium">Contact</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="pt-14 pb-20 md:pt-20 md:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Column: Bio & Actions -->
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Status Badge -->
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Immediate Joiner &bull; Open to relocate to Hyderabad &amp; Bengaluru</span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">
+              Clement Sahaya Raj
+            </h1>
+            <p class="text-lg sm:text-xl font-mono font-medium bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">
+              Full Stack Software Engineer | .NET Web API (C#) | Angular | React
+            </p>
+          </div>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl">
+            Full Stack Software Engineer with <span class="text-white font-semibold">4 years of experience</span> building enterprise applications, with equal depth in front end (<span class="text-sky-300">Angular 8/14/16, React 16/18/19, TypeScript, Micro Frontends</span>) and back end (<span class="text-indigo-300">C#, .NET Core / .NET 6+, RESTful APIs, Entity Framework, SQL Server</span>). Owns stories end to end in Agile teams across corporate benefits, insurance and banking domains, using Docker, Azure DevOps CI/CD and GitHub Copilot to deliver faster.
+          </p>
+
+          <!-- Location Tag -->
+          <div class="flex items-center gap-2 text-sm text-slate-400 font-mono">
+            <i class="fa-solid fa-location-dot text-sky-400"></i>
+            <span>Currently in Tamil Nadu, India</span>
+          </div>
+
+          <!-- Primary CTA & Quick Copy Contact Bar -->
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:from-sky-300 hover:to-indigo-400 text-slate-950 font-semibold text-sm shadow-lg shadow-sky-500/20 transition-all hover:-translate-y-0.5">
+              <span>Explore Projects</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+
+            <button onclick="openResumeModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-white border border-slate-700 font-medium text-sm transition-all hover:-translate-y-0.5">
+              <i class="fa-solid fa-print text-sky-400"></i>
+              <span>View / Print Resume</span>
+            </button>
+
+            <a href="https://www.linkedin.com/in/clement-sahaya-raj-456965225" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-800/60 hover:bg-[#0a66c2]/20 text-slate-200 hover:text-sky-300 border border-slate-700/80 hover:border-sky-500/40 text-sm font-medium transition-all">
+              <i class="fa-brands fa-linkedin text-sky-400 text-base"></i>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+
+          <!-- Direct Copy Chips -->
+          <div class="pt-1 flex flex-wrap items-center gap-3 text-xs sm:text-sm font-mono">
+            <button onclick="copyToClipboard('clementsahayaraj.csr@gmail.com', 'Email address')" class="group inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-sky-500/40 text-slate-300 transition-all">
+              <i class="fa-regular fa-envelope text-sky-400"></i>
+              <span>clementsahayaraj.csr@gmail.com</span>
+              <i class="fa-regular fa-copy text-slate-500 group-hover:text-sky-400 transition-colors"></i>
+            </button>
+
+            <button onclick="copyToClipboard('+91 8903802084', 'Phone number')" class="group inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-indigo-500/40 text-slate-300 transition-all">
+              <i class="fa-solid fa-phone text-indigo-400"></i>
+              <span>+91 8903802084</span>
+              <i class="fa-regular fa-copy text-slate-500 group-hover:text-indigo-400 transition-colors"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Terminal / Quick Metrics Card -->
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800/90 p-6 shadow-2xl space-y-5 relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3.5">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+              </div>
+              <span class="text-xs font-mono text-slate-500">engineer.profile.json</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5">
+              <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
+                <div class="text-2xl font-bold text-sky-400 font-mono">4+ Yrs</div>
+                <div class="text-xs text-slate-400 mt-1">Enterprise Full-Stack</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
+                <div class="text-2xl font-bold text-indigo-400 font-mono">100%</div>
+                <div class="text-xs text-slate-400 mt-1">On-Time Delivery</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
+                <div class="text-2xl font-bold text-cyan-400 font-mono">-44%</div>
+                <div class="text-xs text-slate-400 mt-1">CI Test Runtime Cut</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
+                <div class="text-2xl font-bold text-amber-400 font-mono">3x</div>
+                <div class="text-xs text-slate-400 mt-1">Excellence Awards</div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 font-mono text-xs text-slate-300 space-y-1.5">
+              <div><span class="text-indigo-400">const</span> <span class="text-sky-300">coreStack</span> = [</div>
+              <div class="pl-4 text-emerald-300">"C# / .NET Core / .NET 6+",</div>
+              <div class="pl-4 text-emerald-300">"Angular (8/14/16) &amp; React (16-19)",</div>
+              <div class="pl-4 text-emerald-300">"Micro Frontends &amp; SQL Server",</div>
+              <div class="pl-4 text-emerald-300">"Docker &amp; Azure DevOps CI/CD"</div>
+              <div>];</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS SECTION -->
+    <section id="skills" class="py-16 border-t border-slate-800/70">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Tech Arsenal</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Technical Skills</h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="skill-filters" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="skill-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-sky-400 text-slate-950 shadow-md shadow-sky-500/20 transition-all">All</button>
+          <button data-filter="frontend" class="skill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/70 transition-all">Frontend</button>
+          <button data-filter="backend" class="skill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/70 transition-all">Backend</button>
+          <button data-filter="db-testing" class="skill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/70 transition-all">Databases &amp; Testing</button>
+          <button data-filter="devops-practices" class="skill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/70 transition-all">DevOps &amp; Practices</button>
+        </div>
+      </div>
+
+      <!-- Skills Grid Container (Populated by JS) -->
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- PROFESSIONAL EXPERIENCE SECTION -->
+    <section id="experience" class="py-16 border-t border-slate-800/70">
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-indigo-400">Career Journey</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Professional Experience</h2>
+      </div>
+
+      <div class="relative border-l-2 border-slate-800 ml-3 sm:ml-6 space-y-10">
+        <!-- Role 1 -->
+        <div class="relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sky-400 ring-4 ring-[#0f172a] shadow-md shadow-sky-400/50"></span>
+          <div class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-sky-500/30 p-6 sm:p-7 transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-800/80">
+              <div>
+                <h3 class="text-xl font-bold text-white">Software Engineer</h3>
+                <p class="text-sky-400 font-medium text-sm mt-0.5">Clarium</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-300 self-start sm:self-auto">
+                <i class="fa-regular fa-calendar text-sky-400"></i>
+                04/2024 – 09/2026
+              </span>
+            </div>
+
+            <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-300">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
+                <span>Built responsive, component-driven front ends in Angular and React, and architected scalable Micro Frontend and full-stack solutions.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
+                <span>Developed RESTful Web APIs on .NET Core / .NET 6+ using C# and async/await, with SQL Server and Entity Framework for reliable data access.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
+                <span>Owned the full lifecycle of implementation stories, from UI and API design through integration and deployment, for enterprise solutions in complex business domains.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
+                <span>Partnered with UI/UX designers and cross-functional teams to turn designs into accessible, production-ready interfaces wired to back-end services.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
+                <span>Containerized applications with Docker and used Azure DevOps CI/CD pipelines for build and release.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
+                <span>Used GitHub Copilot to accelerate feature development and modernize legacy code, and created standard rules for unit test creation that automated the generation of unit test cases.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
+                <span>Maintained code quality with ESLint and SonarQube, managed code across Bitbucket, GitLab and GitHub, and tracked work in Jira, Azure Boards and GitLab Boards.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
+                <span>Led sprint design, code reviews and proactive debugging across client applications and databases, delivering 100% of project milestones on or before the deadline.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 2 -->
+        <div class="relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-400 ring-4 ring-[#0f172a] shadow-md shadow-indigo-400/50"></span>
+          <div class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-indigo-500/30 p-6 sm:p-7 transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-800/80">
+              <div>
+                <h3 class="text-xl font-bold text-white">Trainee Software Engineer</h3>
+                <p class="text-indigo-400 font-medium text-sm mt-0.5">Clarium</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-300 self-start sm:self-auto">
+                <i class="fa-regular fa-calendar text-indigo-400"></i>
+                10/2022 – 03/2024
+              </span>
+            </div>
+
+            <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-300">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-indigo-400 mt-1.5 text-xs shrink-0"></i>
+                <span>Developed web features across the stack using modern JavaScript frameworks, .NET and SQL Server, contributing directly to client deliverables and production enhancements.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-indigo-400 mt-1.5 text-xs shrink-0"></i>
+                <span>Wrote unit and integration tests to increase test coverage, and performed performance tuning and debugging to resolve critical bottlenecks.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-indigo-400 mt-1.5 text-xs shrink-0"></i>
+                <span>Received multiple internal awards for technical contribution, problem-solving and customer delight.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED PROJECTS SHOWCASE SECTION -->
+    <section id="projects" class="py-16 border-t border-slate-800/70">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Case Studies</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Selected Projects</h2>
+        </div>
+
+        <!-- Project Tech Filter -->
+        <div id="project-filters" class="flex flex-wrap gap-2">
+          <button data-proj-filter="all" class="proj-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-sky-400 text-slate-950 shadow-md shadow-sky-500/20 transition-all">All Projects</button>
+          <button data-proj-filter="fullstack" class="proj-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/70 transition-all">Full Stack (.NET)</button>
+          <button data-proj-filter="angular" class="proj-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/70 transition-all">Angular</button>
+          <button data-proj-filter="react" class="proj-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/70 transition-all">React</button>
+        </div>
+      </div>
+
+      <!-- Projects Grid (Populated via JS) -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- EDUCATION & AWARDS SECTION -->
+    <section id="education" class="py-16 border-t border-slate-800/70">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Education Column -->
+        <div>
+          <div class="mb-6">
+            <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Academic Background</span>
+            <h2 class="text-2xl font-bold text-white mt-1">Education</h2>
+          </div>
+
+          <div class="space-y-4">
+            <div class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-sky-500/30 p-6 transition-all">
+              <div class="flex items-start justify-between gap-4">
+                <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 shrink-0">
+                  <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div class="flex-1">
+                  <h3 class="text-lg font-bold text-white">Master of Computer Applications (MCA)</h3>
+                  <p class="text-slate-300 text-sm mt-1">Alagappa University, Tamil Nadu</p>
+                  <div class="mt-2.5 inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-mono text-sky-300">
+                    <span>2023 – 2025 (Part-time / Distance)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-indigo-500/30 p-6 transition-all">
+              <div class="flex items-start justify-between gap-4">
+                <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
+                  <i class="fa-solid fa-building-columns text-lg"></i>
+                </div>
+                <div class="flex-1">
+                  <h3 class="text-lg font-bold text-white">B.Sc. Information Technology</h3>
+                  <p class="text-slate-300 text-sm mt-1">VHNSN College, Tamil Nadu</p>
+                  <div class="mt-2.5 inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-mono text-indigo-300">
+                    <span>2019 – 2022</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Awards & Recognition Column -->
+        <div>
+          <div class="mb-6">
+            <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Honors</span>
+            <h2 class="text-2xl font-bold text-white mt-1">Awards &amp; Recognition</h2>
+          </div>
+
+          <div class="space-y-4">
+            <div class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-amber-500/30 p-5 flex items-center justify-between gap-4 transition-all">
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0">
+                  <i class="fa-solid fa-trophy text-lg"></i>
+                </div>
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-white">Customer Delight Award</h3>
+                  <p class="text-sm text-slate-400">Clarium</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-mono text-amber-300 shrink-0">12/2025</span>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-amber-500/30 p-5 flex items-center justify-between gap-4 transition-all">
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0">
+                  <i class="fa-solid fa-award text-lg"></i>
+                </div>
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-white">Beyond Excellence Award</h3>
+                  <p class="text-sm text-slate-400">Clarium</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-mono text-amber-300 shrink-0">03/2024</span>
+            </div>
+
+            <div class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-amber-500/30 p-5 flex items-center justify-between gap-4 transition-all">
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0">
+                  <i class="fa-solid fa-star text-lg"></i>
+                </div>
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-white">Rising Star Award</h3>
+                  <p class="text-sm text-slate-400">Clarium</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-mono text-amber-300 shrink-0">07/2023</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CONTACT SECTION -->
+    <section id="contact" class="py-16 border-t border-slate-800/70">
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-indigo-950/30 border border-slate-800 p-6 sm:p-10 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Contact Info & Direct Copy -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Get In Touch</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Let's Build Together</h2>
+              <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+                Available as an <span class="text-emerald-400 font-semibold">Immediate Joiner</span> and open to relocating to <span class="text-white font-medium">Hyderabad</span> or <span class="text-white font-medium">Bengaluru</span>. Reach out directly via email, phone, or LinkedIn.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <!-- Email Copy Card -->
+              <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center shrink-0">
+                    <i class="fa-regular fa-envelope"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs text-slate-400">Email</div>
+                    <div class="text-xs sm:text-sm font-mono text-slate-200 truncate">clementsahayaraj.csr@gmail.com</div>
+                  </div>
+                </div>
+                <button onclick="copyToClipboard('clementsahayaraj.csr@gmail.com', 'Email')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-sky-500/20 text-sky-400 text-xs font-medium border border-slate-700 transition-colors shrink-0">
+                  Copy
+                </button>
+              </div>
+
+              <!-- Phone Copy Card -->
+              <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-phone"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs text-slate-400">Phone</div>
+                    <div class="text-xs sm:text-sm font-mono text-slate-200">+91 8903802084</div>
+                  </div>
+                </div>
+                <button onclick="copyToClipboard('+91 8903802084', 'Phone number')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-indigo-500/20 text-indigo-400 text-xs font-medium border border-slate-700 transition-colors shrink-0">
+                  Copy
+                </button>
+              </div>
+
+              <!-- LinkedIn Link Card -->
+              <a href="https://www.linkedin.com/in/clement-sahaya-raj-456965225" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-slate-950/60 hover:bg-slate-900 border border-slate-800 hover:border-sky-500/40 flex items-center justify-between gap-3 transition-all group">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center shrink-0">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs text-slate-400">LinkedIn Profile</div>
+                    <div class="text-xs sm:text-sm font-mono text-slate-200 group-hover:text-sky-300 transition-colors">in/clement-sahaya-raj-456965225</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-sky-400 text-xs mr-2"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Message Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="rounded-2xl bg-slate-950/60 border border-slate-800/90 p-6 space-y-4">
+              <h3 class="text-lg font-semibold text-white">Send a Quick Message</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block text-xs font-mono text-slate-400 mb-1.5">Your Name</label>
+                  <input id="sender-name" type="text" required placeholder="Recruiter / Hiring Manager" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors" />
+                </div>
+                <div>
+                  <label for="sender-email" class="block text-xs font-mono text-slate-400 mb-1.5">Your Email</label>
+                  <input id="sender-email" type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors" />
+                </div>
+              </div>
+              <div>
+                <label for="sender-subject" class="block text-xs font-mono text-slate-400 mb-1.5">Role / Opportunity</label>
+                <input id="sender-subject" type="text" required placeholder="Full Stack Software Engineer (.NET / Angular / React)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors" />
+              </div>
+              <div>
+                <label for="sender-message" class="block text-xs font-mono text-slate-400 mb-1.5">Message</label>
+                <textarea id="sender-message" rows="3" required placeholder="Hi Clement, we'd love to discuss an opportunity..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span class="text-xs text-slate-500">Opens your default mail client or copies formatted message.</span>
+                <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:from-sky-300 hover:to-indigo-400 text-slate-950 font-semibold text-sm shadow-lg shadow-sky-500/20 transition-all">
+                  <i class="fa-solid fa-paper-plane text-xs"></i>
+                  <span>Send Message</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/80 py-8 mt-8 text-center text-xs sm:text-sm text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>&copy; 2026 Clement Sahaya Raj. Full Stack Software Engineer.</p>
+      <div class="flex items-center gap-5 font-mono text-xs">
+        <a href="#hero" class="hover:text-sky-400 transition-colors">Top &uarr;</a>
+        <button onclick="openResumeModal()" class="hover:text-sky-400 transition-colors">Resume Preview</button>
+        <a href="https://www.linkedin.com/in/clement-sahaya-raj-456965225" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT CASE STUDY DETAIL MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-slate-900 border border-slate-700/90 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
+      <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="project-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- RESUME PREVIEW & PRINT MODAL -->
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/85 backdrop-blur-sm">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Toolbar -->
+      <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-file-pdf text-sky-400"></i>
+          <span class="font-semibold text-sm text-white">Clement_Sahaya_Raj_Resume.pdf</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button onclick="printResume()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-xs sm:text-sm transition-colors">
+            <i class="fa-solid fa-print"></i>
+            <span>Print / Save as PDF</span>
+          </button>
+          <button onclick="closeResumeModal()" aria-label="Close resume preview" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Resume Sheet -->
+      <div class="overflow-y-auto p-4 sm:p-8 bg-slate-800/50">
+        <div id="printable-resume" class="bg-white text-slate-900 rounded-xl shadow-xl p-6 sm:p-10 max-w-3xl mx-auto text-sm leading-relaxed">
+          <div class="border-b-2 border-slate-900 pb-3 mb-4">
+            <h1 class="text-2xl font-bold tracking-tight text-slate-950">CLEMENT SAHAYA RAJ</h1>
+            <p class="text-blue-700 font-semibold text-sm mt-0.5">Full Stack Software Engineer | .NET Web API (C#) | Angular | React</p>
+            <p class="text-xs text-slate-700 mt-1.5">
+              clementsahayaraj.csr@gmail.com | +91 8903802084 | Tamil Nadu, India (open to relocate to Hyderabad and Bengaluru) | www.linkedin.com/in/clement-sahaya-raj-456965225
+            </p>
+            <p class="text-xs font-bold text-slate-900 mt-1">Availability: Immediate joiner</p>
+          </div>
+
+          <div class="mb-4">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Professional Summary</h2>
+            <p class="text-xs text-slate-800">
+              Full Stack Software Engineer with 4 years of experience building enterprise applications, with equal depth in front end (Angular 8/14/16, React 16/18/19, TypeScript, Micro Frontends) and back end (C#, .NET Core / .NET 6+, RESTful APIs, Entity Framework, SQL Server). Owns stories end to end in Agile teams across corporate benefits, insurance and banking domains, using Docker, Azure DevOps CI/CD and GitHub Copilot to deliver faster. Recognized with multiple awards for technical excellence and customer delight.
+            </p>
+          </div>
+
+          <div class="mb-4">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Technical Skills</h2>
+            <div class="space-y-1 text-xs text-slate-800">
+              <p><strong class="text-slate-950">Frontend:</strong> Angular (8/14/16), AngularJS, React (16/18/19), TypeScript, HTML5, CSS3, JavaScript (ES6+), Micro Frontends (Module Federation), Webpack, Monorepo, Redux, Tailwind CSS, styled-components, Material UI (MUI), Bootstrap, Sass, AG Grid, Kendo UI, CoreUI, Chart.js, Storybook, Private Component Libraries (JFrog Artifactory), MSAL</p>
+              <p><strong class="text-slate-950">Backend:</strong> C#, ASP.NET Web API, .NET Core / .NET 6+, .NET Framework 4.8, ASP.NET MVC, RESTful API design, Swagger/OpenAPI, Entity Framework, LINQ, Dependency Injection, async/await</p>
+              <p><strong class="text-slate-950">Databases:</strong> SQL Server, SQL</p>
+              <p><strong class="text-slate-950">Testing:</strong> Jest, React Testing Library, Enzyme, Unit and Integration Testing</p>
+              <p><strong class="text-slate-950">Engineering Practices:</strong> Object-Oriented Programming (OOP), Microservices, Code Reviews, Code Quality (ESLint, SonarQube), Debugging, Performance Tuning, Agile/Scrum</p>
+              <p><strong class="text-slate-950">DevOps &amp; Tools:</strong> Docker, Azure, Azure DevOps (CI/CD), Git, NVM, Bitbucket, GitLab, GitHub, GitHub Copilot, JFrog Artifactory, Jira, Azure Boards, GitLab Boards</p>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Professional Experience</h2>
+            <div class="mb-3">
+              <div class="flex justify-between font-bold text-xs text-slate-950">
+                <span>Software Engineer, Clarium</span>
+                <span>04/2024 – 09/2026</span>
+              </div>
+              <ul class="list-disc pl-4 mt-1 space-y-0.5 text-xs text-slate-800">
+                <li>Built responsive, component-driven front ends in Angular and React, and architected scalable Micro Frontend and full-stack solutions.</li>
+                <li>Developed RESTful Web APIs on .NET Core / .NET 6+ using C# and async/await, with SQL Server and Entity Framework for reliable data access.</li>
+                <li>Owned the full lifecycle of implementation stories, from UI and API design through integration and deployment, for enterprise solutions in complex business domains.</li>
+                <li>Partnered with UI/UX designers and cross-functional teams to turn designs into accessible, production-ready interfaces wired to back-end services.</li>
+                <li>Containerized applications with Docker and used Azure DevOps CI/CD pipelines for build and release.</li>
+                <li>Used GitHub Copilot to accelerate feature development and modernize legacy code, and created standard rules for unit test creation that automated the generation of unit test cases.</li>
+                <li>Maintained code quality with ESLint and SonarQube, managed code across Bitbucket, GitLab and GitHub, and tracked work in Jira, Azure Boards and GitLab Boards.</li>
+                <li>Led sprint design, code reviews and proactive debugging across client applications and databases, delivering 100% of project milestones on or before the deadline.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-xs text-slate-950">
+                <span>Trainee Software Engineer, Clarium</span>
+                <span>10/2022 – 03/2024</span>
+              </div>
+              <ul class="list-disc pl-4 mt-1 space-y-0.5 text-xs text-slate-800">
+                <li>Developed web features across the stack using modern JavaScript frameworks, .NET and SQL Server, contributing directly to client deliverables and production enhancements.</li>
+                <li>Wrote unit and integration tests to increase test coverage, and performed performance tuning and debugging to resolve critical bottlenecks.</li>
+                <li>Received multiple internal awards for technical contribution, problem-solving and customer delight.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Selected Projects</h2>
+            <div class="space-y-2.5 text-xs text-slate-800">
+              <div>
+                <p class="font-bold text-slate-950">Employer Group Benefits &amp; Insurance Portal | Full Stack Developer</p>
+                <p class="italic text-blue-700">Angular 8, AngularJS, .NET 4.8, ASP.NET MVC, Entity Framework, SQL Server, RESTful APIs, Bootstrap</p>
+                <ul class="list-disc pl-4 mt-0.5 space-y-0.5">
+                  <li>Built dynamic Angular user interfaces and the supporting back-end services for corporate health and coverage benefit products.</li>
+                  <li>Fixed security vulnerabilities reported in penetration testing of the Angular 8 application.</li>
+                  <li>Implemented role-based access control (RBAC) using Angular Auth Guards to securely isolate policy data.</li>
+                  <li>Improved page-load speed through code splitting, lazy loading and bundle optimization.</li>
+                  <li>Designed the data access layer with Entity Framework and SQL Server for high-throughput data operations and fast query responses.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-bold text-slate-950">Bank &amp; Financial Services Applications | Full Stack Developer</p>
+                <p class="italic text-blue-700">React, Micro Frontends, Module Federation, Redux, .NET Framework, SQL Server, RESTful APIs, Axios, Kendo ThemeBuilder, JFrog Artifactory, Enzyme</p>
+                <ul class="list-disc pl-4 mt-0.5 space-y-0.5">
+                  <li>Built Micro Frontends with Module Federation, so independently developed React applications could be composed and released separately.</li>
+                  <li>Created a private React library of common UI components and published it to JFrog Artifactory for reuse across applications.</li>
+                  <li>Built standardized, accessible financial UI components with Kendo ThemeBuilder, integrated with .NET REST APIs.</li>
+                  <li>Managed multi-tier global state with Redux and handled external data fetching and error handling with Axios.</li>
+                  <li>Wrote Enzyme unit tests to validate UI states against complex business requirements.</li>
+                  <li>Reduced unit test execution time in the CI pipeline from 27 to 15 minutes (about 44%) by removing unnecessary async calls, timeouts and component mocks.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-bold text-slate-950">Enterprise Automated Testing Tool | Frontend Developer</p>
+                <p class="italic text-blue-700">Angular 16, TypeScript, Material UI, AG Grid, Sass, Reactive Forms</p>
+                <ul class="list-disc pl-4 mt-0.5">
+                  <li>Built component-driven Angular 16 modules with customized AG Grid inline editors, and unified styling through Material UI theme overrides and reusable Sass mixins.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-bold text-slate-950">Emotion AI Content Moderation Platform | Frontend Developer</p>
+                <p class="italic text-blue-700">React, TypeScript, Tailwind CSS, Monorepo, Axios, Redux, Jest</p>
+                <ul class="list-disc pl-4 mt-0.5 space-y-0.5">
+                  <li>Designed a modular monorepo-based platform with React and Tailwind CSS for real-time sentiment analysis visualization.</li>
+                  <li>Integrated AI-assisted coding workflows and achieved 100% UI test coverage with automated Jest unit tests.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-1.5">Education</h2>
+              <p class="text-xs font-semibold text-slate-950">Master of Computer Applications (MCA)</p>
+              <p class="text-xs text-slate-700">Alagappa University, Tamil Nadu (2023 – 2025, Part-time / Distance)</p>
+              <p class="text-xs font-semibold text-slate-950 mt-1.5">B.Sc. Information Technology</p>
+              <p class="text-xs text-slate-700">VHNSN College, Tamil Nadu (2019 – 2022)</p>
+            </div>
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-1.5">Awards &amp; Recognition</h2>
+              <ul class="list-disc pl-4 text-xs text-slate-800 space-y-0.5">
+                <li>Customer Delight Award, Clarium (12/2025)</li>
+                <li>Beyond Excellence Award, Clarium (03/2024)</li>
+                <li>Rising Star Award, Clarium (07/2023)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Data & Interactive Logic -->
+  <script>
+    // Structured Technical Skills Data
+    const skillsData = [
+      {
+        category: 'frontend',
+        title: 'Frontend Engineering',
+        icon: 'fa-solid fa-layer-group',
+        accent: 'sky',
+        items: [
+          'Angular (8/14/16)', 'AngularJS', 'React (16/18/19)', 'TypeScript', 'HTML5', 'CSS3',
+          'JavaScript (ES6+)', 'Micro Frontends (Module Federation)', 'Webpack', 'Monorepo',
+          'Redux', 'Tailwind CSS', 'styled-components', 'Material UI (MUI)', 'Bootstrap',
+          'Sass', 'AG Grid', 'Kendo UI', 'CoreUI', 'Chart.js', 'Storybook',
+          'Private Component Libraries (JFrog Artifactory)', 'MSAL'
+        ]
+      },
+      {
+        category: 'backend',
+        title: 'Backend & API Architecture',
+        icon: 'fa-solid fa-server',
+        accent: 'indigo',
+        items: [
+          'C#', 'ASP.NET Web API', '.NET Core / .NET 6+', '.NET Framework 4.8',
+          'ASP.NET MVC', 'RESTful API design', 'Swagger/OpenAPI', 'Entity Framework',
+          'LINQ', 'Dependency Injection', 'async/await'
+        ]
+      },
+      {
+        category: 'db-testing',
+        title: 'Databases & Automated Testing',
+        icon: 'fa-solid fa-database',
+        accent: 'cyan',
+        items: [
+          'SQL Server', 'SQL', 'Jest', 'React Testing Library',
+          'Enzyme', 'Unit and Integration Testing'
+        ]
+      },
+      {
+        category: 'devops-practices',
+        title: 'DevOps, Tools & Engineering Practices',
+        icon: 'fa-solid fa-code-branch',
+        accent: 'emerald',
+        items: [
+          'Docker', 'Azure', 'Azure DevOps (CI/CD)', 'Git', 'NVM', 'Bitbucket',
+          'GitLab', 'GitHub', 'GitHub Copilot', 'JFrog Artifactory', 'Jira',
+          'Azure Boards', 'GitLab Boards', 'Object-Oriented Programming (OOP)',
+          'Microservices', 'Code Reviews', 'Code Quality (ESLint, SonarQube)',
+          'Debugging', 'Performance Tuning', 'Agile/Scrum'
+        ]
+      }
+    ];
+
+    // Structured Projects Data
+    const projectsData = [
+      {
+        id: 'benefits-portal',
+        title: 'Employer Group Benefits & Insurance Portal',
+        role: 'Full Stack Developer',
+        domain: 'Corporate Healthcare & Insurance',
+        tags: ['fullstack', 'angular'],
+        tech: ['Angular 8', 'AngularJS', '.NET 4.8', 'ASP.NET MVC', 'Entity Framework', 'SQL Server', 'RESTful APIs', 'Bootstrap'],
+        summary: 'Enterprise corporate health and coverage benefits platform engineered with dynamic Angular interfaces, hardened RBAC security, and high-throughput .NET/SQL Server data layers.',
+        highlights: [
+          'Built dynamic Angular user interfaces and the supporting back-end services for corporate health and coverage benefit products.',
+          'Fixed security vulnerabilities reported in penetration testing of the Angular 8 application.',
+          'Implemented role-based access control (RBAC) using Angular Auth Guards to securely isolate policy data.',
+          'Improved page-load speed through code splitting, lazy loading and bundle optimization.',
+          'Designed the data access layer with Entity Framework and SQL Server for high-throughput data operations and fast query responses.'
+        ]
+      },
+      {
+        id: 'banking-mfe',
+        title: 'Bank & Financial Services Applications',
+        role: 'Full Stack Developer',
+        domain: 'Banking & Financial Services',
+        tags: ['fullstack', 'react'],
+        tech: ['React', 'Micro Frontends', 'Module Federation', 'Redux', '.NET Framework', 'SQL Server', 'RESTful APIs', 'Axios', 'Kendo ThemeBuilder', 'JFrog Artifactory', 'Enzyme'],
+        summary: 'Federated micro-frontend architecture and shared private UI library powering modular banking applications, reducing CI test execution time by ~44%.',
+        highlights: [
+          'Built Micro Frontends with Module Federation, so independently developed React applications could be composed and released separately.',
+          'Created a private React library of common UI components and published it to JFrog Artifactory for reuse across applications.',
+          'Built standardized, accessible financial UI components with Kendo ThemeBuilder, integrated with .NET REST APIs.',
+          'Managed multi-tier global state with Redux and handled external data fetching and error handling with Axios.',
+          'Wrote Enzyme unit tests to validate UI states against complex business requirements.',
+          'Reduced unit test execution time in the CI pipeline from 27 to 15 minutes (about 44%) by removing unnecessary async calls, timeouts and component mocks.'
+        ]
+      },
+      {
+        id: 'automated-testing',
+        title: 'Enterprise Automated Testing Tool',
+        role: 'Frontend Developer',
+        domain: 'Enterprise Quality Engineering',
+        tags: ['angular'],
+        tech: ['Angular 16', 'TypeScript', 'Material UI', 'AG Grid', 'Sass', 'Reactive Forms'],
+        summary: 'Component-driven Angular 16 test management suite featuring customized AG Grid inline editing and unified Material UI theming.',
+        highlights: [
+          'Built component-driven Angular 16 modules with customized AG Grid inline editors, and unified styling through Material UI theme overrides and reusable Sass mixins.'
+        ]
+      },
+      {
+        id: 'emotion-ai',
+        title: 'Emotion AI Content Moderation Platform',
+        role: 'Frontend Developer',
+        domain: 'AI & Real-Time Analytics',
+        tags: ['react'],
+        tech: ['React', 'TypeScript', 'Tailwind CSS', 'Monorepo', 'Axios', 'Redux', 'Jest'],
+        summary: 'Modular monorepo analytics dashboard for real-time sentiment visualization backed by AI-assisted workflows and 100% Jest UI test coverage.',
+        highlights: [
+          'Designed a modular monorepo-based platform with React and Tailwind CSS for real-time sentiment analysis visualization.',
+          'Integrated AI-assisted coding workflows and achieved 100% UI test coverage with automated Jest unit tests.'
+        ]
+      }
+    ];
+
+    // Render Technical Skills Cards
+    function renderSkills(filter = 'all') {
+      const grid = document.getElementById('skills-grid');
+      const filtered = filter === 'all' ? skillsData : skillsData.filter(s => s.category === filter);
+
+      const accentMap = {
+        sky: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
+        indigo: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
+        cyan: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
+        emerald: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
+      };
+
+      grid.innerHTML = filtered.map(group => `
+        <div class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-slate-700 p-6 transition-all">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl border flex items-center justify-center ${accentMap[group.accent]}">
+              <i class="${group.icon}"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">${group.title}</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${group.items.map(skill => `
+              <span class="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700/70 hover:border-sky-500/40 text-xs font-mono text-slate-200 transition-colors">
+                ${skill}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Selected Projects Cards
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projects-grid');
+      const filtered = filter === 'all' ? projectsData : projectsData.filter(p => p.tags.includes(filter));
+
+      grid.innerHTML = filtered.map(proj => `
+        <article class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-sky-500/40 p-6 flex flex-col justify-between transition-all group hover:-translate-y-1">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-mono text-sky-400">${proj.domain}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700/70">${proj.role}</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-white group-hover:text-sky-300 transition-colors">${proj.title}</h3>
+            <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">${proj.summary}</p>
+
+            <!-- Key Highlights Preview (First 2) -->
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-400">
+              ${proj.highlights.slice(0, 2).map(h => `
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-check text-sky-400 mt-1 text-xs shrink-0"></i>
+                  <span>${h}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800/80">
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${proj.tech.map(t => `
+                <span class="px-2.5 py-1 rounded-md bg-slate-950/80 border border-slate-800 text-[11px] font-mono text-indigo-300">
+                  ${t}
+                </span>
+              `).join('')}
+            </div>
+
+            <button onclick="openProjectModal('${proj.id}')" class="w-full py-2.5 px-4 rounded-xl bg-slate-800/90 hover:bg-sky-500/20 text-sky-400 border border-slate-700 hover:border-sky-500/40 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-all">
+              <span>View Full Case Study (${proj.highlights.length} Highlights)</span>
+              <i class="fa-solid fa-up-right-from-square text-xs"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Skill Tab Event Delegation
+    document.getElementById('skill-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.skill-tab');
+      if (!btn) return;
+      document.querySelectorAll('.skill-tab').forEach(b => {
+        b.classList.remove('active', 'bg-sky-400', 'text-slate-950', 'shadow-md', 'shadow-sky-500/20');
+        b.classList.add('bg-slate-800/80', 'text-slate-300');
+      });
+      btn.classList.add('active', 'bg-sky-400', 'text-slate-950', 'shadow-md', 'shadow-sky-500/20');
+      btn.classList.remove('bg-slate-800/80', 'text-slate-300');
+      renderSkills(btn.dataset.filter);
+    });
+
+    // Project Tab Event Delegation
+    document.getElementById('project-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.proj-tab');
+      if (!btn) return;
+      document.querySelectorAll('.proj-tab').forEach(b => {
+        b.classList.remove('active', 'bg-sky-400', 'text-slate-950', 'shadow-md', 'shadow-sky-500/20');
+        b.classList.add('bg-slate-800/80', 'text-slate-300');
+      });
+      btn.classList.add('active', 'bg-sky-400', 'text-slate-950', 'shadow-md', 'shadow-sky-500/20');
+      btn.classList.remove('bg-slate-800/80', 'text-slate-300');
+      renderProjects(btn.dataset.projFilter);
+    });
+
+    // Project Case Study Modal Controls
+    function openProjectModal(projectId) {
+      const proj = projectsData.find(p => p.id === projectId);
+      if (!proj) return;
+      const body = document.getElementById('project-modal-body');
+      body.innerHTML = `
+        <span class="text-xs font-mono uppercase tracking-wider text-sky-400">${proj.domain} &bull; ${proj.role}</span>
+        <h3 class="text-2xl font-bold text-white mt-1 pr-8">${proj.title}</h3>
+        <p class="text-sm text-slate-300 mt-3 leading-relaxed">${proj.summary}</p>
+
+        <div class="mt-5">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Technology Stack</h4>
+          <div class="flex flex-wrap gap-2">
+            ${proj.tech.map(t => `<span class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono text-indigo-300">${t}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">Key Engineering Contributions</h4>
+          <ul class="space-y-3 text-sm text-slate-200">
+            ${proj.highlights.map(h => `
+              <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                <i class="fa-solid fa-circle-check text-sky-400 mt-1 shrink-0"></i>
+                <span>${h}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Resume Preview & Print Modal Controls
+    function openResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function printResume() {
+      const resumeHtml = document.getElementById('printable-resume').innerHTML;
+      const printWin = window.open('', '_blank', 'width=900,height=1100');
+      if (!printWin) {
+        showToast('Please allow pop-ups to print or save the PDF resume.', 'info');
+        return;
+      }
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>Clement Sahaya Raj - Resume</title>
+          <script src="https://cdn.tailwindcss.com"><\/script>
+          <style>
+            @media print {
+              body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            }
+          </style>
+        </head>
+        <body class="bg-white text-slate-900 p-8 font-sans">
+          ${resumeHtml}
+          <script>
+            window.onload = function() {
+              setTimeout(function() { window.print(); }, 400);
+            };
+          <\/script>
+        </body>
+        </html>
+      `);
+      printWin.document.close();
+    }
+
+    // Clipboard Copy Helper (using document.execCommand for iFrame compatibility)
+    function copyToClipboard(text, label) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} copied to clipboard: ${text}`, 'success');
+      } catch (err) {
+        showToast(`Unable to copy ${label}.`, 'error');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Custom Toast Notification System
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const icon = type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-circle-info text-sky-400';
+      toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900/95 border border-slate-700 text-slate-100 text-xs sm:text-sm shadow-2xl backdrop-blur-md transition-all duration-300 translate-y-2 opacity-0';
+      toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Interactive Contact Form Handler
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const subject = document.getElementById('sender-subject').value.trim();
+      const message = document.getElementById('sender-message').value.trim();
+
+      const mailtoBody = encodeURIComponent(`Hi Clement,\n\n${message}\n\nBest regards,\n${name} (${email})`);
+      const mailtoLink = `mailto:clementsahayaraj.csr@gmail.com?subject=${encodeURIComponent(subject)}&body=${mailtoBody}`;
+
+      showToast('Opening mail client for clementsahayaraj.csr@gmail.com...', 'success');
+      window.location.href = mailtoLink;
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // Close modals on backdrop click or Escape key
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    });
+    document.getElementById('resume-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'resume-modal') closeResumeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeResumeModal();
+      }
+    });
+
+    // Initialize Dynamic Sections
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSkills('all');
+      renderProjects('all');
+    });
+  </script>
+</body>
+</html>
