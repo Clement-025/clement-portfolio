@@ -30,11 +30,59 @@
       }
     };
   </script>
+  <!-- Three.js ES Module Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    /* Ambient 3D Canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -10;
+      pointer-events: none;
+    }
+    /* Interactive Hero 3D Topology Canvas */
+    #hero-3d-container {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      cursor: grab;
+    }
+    #hero-3d-container:active {
+      cursor: grabbing;
+    }
+    @media (min-width: 1024px) {
+      #hero-3d-container {
+        height: 480px;
+      }
+    }
+    /* Subtle 3D Tilt Cards */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
 </head>
 <body class="bg-[#0f172a] text-slate-200 font-sans antialiased selection:bg-sky-400/30 selection:text-sky-200 overflow-x-hidden">
 
-  <!-- Ambient Background Glow Orbs -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+  <!-- Full-Page Ambient Three.js Particle Field -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Subtle Ambient CSS Glows -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-20">
     <div class="absolute -top-40 -left-40 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl"></div>
     <div class="absolute top-1/3 -right-40 w-[30rem] h-[30rem] bg-indigo-500/10 rounded-full blur-3xl"></div>
     <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl"></div>
@@ -87,15 +135,15 @@
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <!-- HERO SECTION -->
-    <section id="hero" class="pt-14 pb-20 md:pt-20 md:pb-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <!-- HERO SECTION: Spatial Architecture & Node Mesh -->
+    <section id="hero" class="pt-12 pb-16 md:pt-16 md:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <!-- Left Column: Bio & Actions -->
-        <div class="lg:col-span-8 space-y-6">
+        <div class="lg:col-span-7 space-y-6">
           <!-- Status Badge -->
           <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Immediate Joiner &bull; Open to relocate to Hyderabad &amp; Bengaluru</span>
+            <span>Immediate Joiner &bull; Open to relocate within India or overseas</span>
           </div>
 
           <div class="space-y-3">
@@ -103,22 +151,22 @@
               Clement Sahaya Raj
             </h1>
             <p class="text-lg sm:text-xl font-mono font-medium bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">
-              Full Stack Software Engineer | .NET Web API (C#) | Angular | React
+              Software Engineer | .NET Core | C# | Angular | React
             </p>
           </div>
 
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl">
-            Full Stack Software Engineer with <span class="text-white font-semibold">4 years of experience</span> building enterprise applications, with equal depth in front end (<span class="text-sky-300">Angular 8/14/16, React 16/18/19, TypeScript, Micro Frontends</span>) and back end (<span class="text-indigo-300">C#, .NET Core / .NET 6+, RESTful APIs, Entity Framework, SQL Server</span>). Owns stories end to end in Agile teams across corporate benefits, insurance and banking domains, using Docker, Azure DevOps CI/CD and GitHub Copilot to deliver faster.
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Software Engineer with <span class="text-white font-semibold">4 years of experience</span> building enterprise applications in corporate benefits, insurance, and banking domains. Equally strong in front end (<span class="text-sky-300">Angular 8/14/16, React 16/18/19, TypeScript, Micro Frontends</span>) and back end (<span class="text-indigo-300">C#, .NET Core / .NET 6+, REST APIs, Entity Framework, SQL Server</span>). Owns stories end to end in Agile teams. Recognized with three company awards.
           </p>
 
           <!-- Location Tag -->
           <div class="flex items-center gap-2 text-sm text-slate-400 font-mono">
             <i class="fa-solid fa-location-dot text-sky-400"></i>
-            <span>Currently in Tamil Nadu, India</span>
+            <span>Tamil Nadu, India</span>
           </div>
 
-          <!-- Primary CTA & Quick Copy Contact Bar -->
-          <div class="pt-2 flex flex-wrap items-center gap-3">
+          <!-- Primary CTA & Links -->
+          <div class="pt-1 flex flex-wrap items-center gap-3">
             <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:from-sky-300 hover:to-indigo-400 text-slate-950 font-semibold text-sm shadow-lg shadow-sky-500/20 transition-all hover:-translate-y-0.5">
               <span>Explore Projects</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
@@ -151,44 +199,51 @@
           </div>
         </div>
 
-        <!-- Right Column: Terminal / Quick Metrics Card -->
-        <div class="lg:col-span-4">
-          <div class="rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800/90 p-6 shadow-2xl space-y-5 relative overflow-hidden">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3.5">
+        <!-- Right Column: Interactive 3D Spatial Architecture Topology -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl glass-panel border border-slate-700/70 shadow-2xl overflow-hidden relative">
+            <!-- Top HUD Bar -->
+            <div class="px-4 py-3 border-b border-slate-800/80 flex items-center justify-between text-xs font-mono">
               <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
-                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
-                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
+                <span class="text-slate-300">architecture.topology.3d</span>
               </div>
-              <span class="text-xs font-mono text-slate-500">engineer.profile.json</span>
+              <span class="text-slate-500">Drag to orbit &bull; Click node</span>
             </div>
 
-            <div class="grid grid-cols-2 gap-3.5">
-              <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
-                <div class="text-2xl font-bold text-sky-400 font-mono">4+ Yrs</div>
-                <div class="text-xs text-slate-400 mt-1">Enterprise Full-Stack</div>
-              </div>
-              <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
-                <div class="text-2xl font-bold text-indigo-400 font-mono">100%</div>
-                <div class="text-xs text-slate-400 mt-1">On-Time Delivery</div>
-              </div>
-              <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
-                <div class="text-2xl font-bold text-cyan-400 font-mono">-44%</div>
-                <div class="text-xs text-slate-400 mt-1">CI Test Runtime Cut</div>
-              </div>
-              <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
-                <div class="text-2xl font-bold text-amber-400 font-mono">3x</div>
-                <div class="text-xs text-slate-400 mt-1">Excellence Awards</div>
-              </div>
-            </div>
+            <!-- Three.js Canvas Mount -->
+            <div id="hero-3d-container"></div>
 
-            <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 font-mono text-xs text-slate-300 space-y-1.5">
-              <div><span class="text-indigo-400">const</span> <span class="text-sky-300">coreStack</span> = [</div>
-              <div class="pl-4 text-emerald-300">"C# / .NET Core / .NET 6+",</div>
-              <div class="pl-4 text-emerald-300">"Angular (8/14/16) &amp; React (16-19)",</div>
-              <div class="pl-4 text-emerald-300">"Micro Frontends &amp; SQL Server",</div>
-              <div class="pl-4 text-emerald-300">"Docker &amp; Azure DevOps CI/CD"</div>
-              <div>];</div>
+            <!-- Selected Node HUD Overlay -->
+            <div id="node-hud" class="absolute bottom-3 left-3 right-3 p-3.5 rounded-xl bg-slate-950/85 backdrop-blur-md border border-slate-700/80 transition-all duration-300">
+              <div class="flex items-center justify-between gap-2">
+                <span id="hud-tag" class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">Core Architecture</span>
+                <span class="text-[10px] font-mono text-slate-500">Interactive Node</span>
+              </div>
+              <h3 id="hud-title" class="text-sm font-bold text-white mt-1.5">.NET Core / API Gateway</h3>
+              <p id="hud-desc" class="text-xs text-slate-300 mt-1 leading-relaxed">
+                Click any glowing node in the 3D mesh to inspect how Clement connects React Micro Frontends, Angular 16, .NET Core APIs, SQL Server, JFrog, and Docker CI/CD.
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Metrics Strip -->
+          <div class="grid grid-cols-4 gap-2.5 mt-3">
+            <div class="p-2.5 rounded-xl glass-panel border border-slate-800 text-center">
+              <div class="text-base font-bold text-sky-400 font-mono">4+</div>
+              <div class="text-[10px] text-slate-400">Years</div>
+            </div>
+            <div class="p-2.5 rounded-xl glass-panel border border-slate-800 text-center">
+              <div class="text-base font-bold text-indigo-400 font-mono">21</div>
+              <div class="text-[10px] text-slate-400">UI Apps</div>
+            </div>
+            <div class="p-2.5 rounded-xl glass-panel border border-slate-800 text-center">
+              <div class="text-base font-bold text-cyan-400 font-mono">-44%</div>
+              <div class="text-[10px] text-slate-400">CI Time</div>
+            </div>
+            <div class="p-2.5 rounded-xl glass-panel border border-slate-800 text-center">
+              <div class="text-base font-bold text-amber-400 font-mono">3x</div>
+              <div class="text-[10px] text-slate-400">Awards</div>
             </div>
           </div>
         </div>
@@ -209,11 +264,10 @@
           <button data-filter="frontend" class="skill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/70 transition-all">Frontend</button>
           <button data-filter="backend" class="skill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/70 transition-all">Backend</button>
           <button data-filter="db-testing" class="skill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/70 transition-all">Databases &amp; Testing</button>
-          <button data-filter="devops-practices" class="skill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/70 transition-all">DevOps &amp; Practices</button>
+          <button data-filter="devops-practices" class="skill-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/70 transition-all">DevOps &amp; Tools</button>
         </div>
       </div>
 
-      <!-- Skills Grid Container (Populated by JS) -->
       <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </section>
 
@@ -225,10 +279,10 @@
       </div>
 
       <div class="relative border-l-2 border-slate-800 ml-3 sm:ml-6 space-y-10">
-        <!-- Role 1 -->
+        <!-- Software Engineer -->
         <div class="relative pl-7 sm:pl-10">
           <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sky-400 ring-4 ring-[#0f172a] shadow-md shadow-sky-400/50"></span>
-          <div class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-sky-500/30 p-6 sm:p-7 transition-all">
+          <div class="tilt-card rounded-2xl glass-panel border border-slate-800/90 hover:border-sky-500/30 p-6 sm:p-7">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-800/80">
               <div>
                 <h3 class="text-xl font-bold text-white">Software Engineer</h3>
@@ -243,19 +297,23 @@
             <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-300">
               <li class="flex items-start gap-3">
                 <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
-                <span>Built responsive, component-driven front ends in Angular and React, and architected scalable Micro Frontend and full-stack solutions.</span>
+                <span>Built responsive, accessible Angular and React applications and architected Micro Frontend and full-stack solutions.</span>
               </li>
               <li class="flex items-start gap-3">
                 <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
-                <span>Developed RESTful Web APIs on .NET Core / .NET 6+ using C# and async/await, with SQL Server and Entity Framework for reliable data access.</span>
+                <span>Developed RESTful Web APIs with C# and .NET Core / .NET 6+, using Entity Framework and SQL Server. Owned stories from UI and API design through integration and deployment across all stages.</span>
               </li>
               <li class="flex items-start gap-3">
                 <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
-                <span>Owned the full lifecycle of implementation stories, from UI and API design through integration and deployment, for enterprise solutions in complex business domains.</span>
+                <span>Worked closely with clients, business analysts, and UX designers to clarify story details and finalize sprint acceptance criteria.</span>
               </li>
               <li class="flex items-start gap-3">
                 <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
-                <span>Partnered with UI/UX designers and cross-functional teams to turn designs into accessible, production-ready interfaces wired to back-end services.</span>
+                <span>Demonstrated completed work to clients across client projects and led 7 associates on UI work for client proposals.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
+                <span>Led sprint design, code reviews, and debugging, delivering 100% of project milestones on or before deadline.</span>
               </li>
               <li class="flex items-start gap-3">
                 <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
@@ -263,24 +321,16 @@
               </li>
               <li class="flex items-start gap-3">
                 <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
-                <span>Used GitHub Copilot to accelerate feature development and modernize legacy code, and created standard rules for unit test creation that automated the generation of unit test cases.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
-                <span>Maintained code quality with ESLint and SonarQube, managed code across Bitbucket, GitLab and GitHub, and tracked work in Jira, Azure Boards and GitLab Boards.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fa-solid fa-angle-right text-sky-400 mt-1.5 text-xs shrink-0"></i>
-                <span>Led sprint design, code reviews and proactive debugging across client applications and databases, delivering 100% of project milestones on or before the deadline.</span>
+                <span>Used GitHub Copilot to speed up development and modernize legacy code, and created rules that automated unit test case generation.</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <!-- Role 2 -->
+        <!-- Trainee Software Engineer -->
         <div class="relative pl-7 sm:pl-10">
           <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-400 ring-4 ring-[#0f172a] shadow-md shadow-indigo-400/50"></span>
-          <div class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-indigo-500/30 p-6 sm:p-7 transition-all">
+          <div class="tilt-card rounded-2xl glass-panel border border-slate-800/90 hover:border-indigo-500/30 p-6 sm:p-7">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-800/80">
               <div>
                 <h3 class="text-xl font-bold text-white">Trainee Software Engineer</h3>
@@ -295,17 +345,30 @@
             <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-slate-300">
               <li class="flex items-start gap-3">
                 <i class="fa-solid fa-angle-right text-indigo-400 mt-1.5 text-xs shrink-0"></i>
-                <span>Developed web features across the stack using modern JavaScript frameworks, .NET and SQL Server, contributing directly to client deliverables and production enhancements.</span>
+                <span>Developed full-stack features with JavaScript frameworks, .NET, and SQL Server for client deliverables and production enhancements.</span>
               </li>
               <li class="flex items-start gap-3">
                 <i class="fa-solid fa-angle-right text-indigo-400 mt-1.5 text-xs shrink-0"></i>
-                <span>Wrote unit and integration tests to increase test coverage, and performed performance tuning and debugging to resolve critical bottlenecks.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fa-solid fa-angle-right text-indigo-400 mt-1.5 text-xs shrink-0"></i>
-                <span>Received multiple internal awards for technical contribution, problem-solving and customer delight.</span>
+                <span>Wrote unit and integration tests to raise coverage, and resolved critical performance bottlenecks.</span>
               </li>
             </ul>
+          </div>
+        </div>
+
+        <!-- Intern -->
+        <div class="relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-[#0f172a] shadow-md shadow-cyan-400/50"></span>
+          <div class="tilt-card rounded-2xl glass-panel border border-slate-800/90 hover:border-cyan-500/30 p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-white">Intern</h3>
+                <p class="text-cyan-400 font-medium text-sm mt-0.5">Clarium</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-300 self-start sm:self-auto">
+                <i class="fa-regular fa-calendar text-cyan-400"></i>
+                05/2022 – 10/2022
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -319,7 +382,6 @@
           <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Selected Projects</h2>
         </div>
 
-        <!-- Project Tech Filter -->
         <div id="project-filters" class="flex flex-wrap gap-2">
           <button data-proj-filter="all" class="proj-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-sky-400 text-slate-950 shadow-md shadow-sky-500/20 transition-all">All Projects</button>
           <button data-proj-filter="fullstack" class="proj-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700/70 transition-all">Full Stack (.NET)</button>
@@ -328,14 +390,13 @@
         </div>
       </div>
 
-      <!-- Projects Grid (Populated via JS) -->
       <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </section>
 
     <!-- EDUCATION & AWARDS SECTION -->
     <section id="education" class="py-16 border-t border-slate-800/70">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- Education Column -->
+        <!-- Education -->
         <div>
           <div class="mb-6">
             <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Academic Background</span>
@@ -343,7 +404,7 @@
           </div>
 
           <div class="space-y-4">
-            <div class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-sky-500/30 p-6 transition-all">
+            <div class="tilt-card rounded-2xl glass-panel border border-slate-800/90 hover:border-sky-500/30 p-6">
               <div class="flex items-start justify-between gap-4">
                 <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 shrink-0">
                   <i class="fa-solid fa-graduation-cap text-lg"></i>
@@ -352,13 +413,13 @@
                   <h3 class="text-lg font-bold text-white">Master of Computer Applications (MCA)</h3>
                   <p class="text-slate-300 text-sm mt-1">Alagappa University, Tamil Nadu</p>
                   <div class="mt-2.5 inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-800/80 text-xs font-mono text-sky-300">
-                    <span>2023 – 2025 (Part-time / Distance)</span>
+                    <span>2023 – 2025 (Part-time)</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-indigo-500/30 p-6 transition-all">
+            <div class="tilt-card rounded-2xl glass-panel border border-slate-800/90 hover:border-indigo-500/30 p-6">
               <div class="flex items-start justify-between gap-4">
                 <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
                   <i class="fa-solid fa-building-columns text-lg"></i>
@@ -375,7 +436,7 @@
           </div>
         </div>
 
-        <!-- Awards & Recognition Column -->
+        <!-- Awards -->
         <div>
           <div class="mb-6">
             <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Honors</span>
@@ -383,7 +444,7 @@
           </div>
 
           <div class="space-y-4">
-            <div class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-amber-500/30 p-5 flex items-center justify-between gap-4 transition-all">
+            <div class="tilt-card rounded-2xl glass-panel border border-slate-800/90 hover:border-amber-500/30 p-5 flex items-center justify-between gap-4">
               <div class="flex items-center gap-4">
                 <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0">
                   <i class="fa-solid fa-trophy text-lg"></i>
@@ -396,7 +457,7 @@
               <span class="px-3 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-mono text-amber-300 shrink-0">12/2025</span>
             </div>
 
-            <div class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-amber-500/30 p-5 flex items-center justify-between gap-4 transition-all">
+            <div class="tilt-card rounded-2xl glass-panel border border-slate-800/90 hover:border-amber-500/30 p-5 flex items-center justify-between gap-4">
               <div class="flex items-center gap-4">
                 <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0">
                   <i class="fa-solid fa-award text-lg"></i>
@@ -409,7 +470,7 @@
               <span class="px-3 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-mono text-amber-300 shrink-0">03/2024</span>
             </div>
 
-            <div class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-amber-500/30 p-5 flex items-center justify-between gap-4 transition-all">
+            <div class="tilt-card rounded-2xl glass-panel border border-slate-800/90 hover:border-amber-500/30 p-5 flex items-center justify-between gap-4">
               <div class="flex items-center gap-4">
                 <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0">
                   <i class="fa-solid fa-star text-lg"></i>
@@ -426,23 +487,21 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE CONTACT SECTION -->
+    <!-- CONTACT SECTION -->
     <section id="contact" class="py-16 border-t border-slate-800/70">
-      <div class="rounded-3xl bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-indigo-950/30 border border-slate-800 p-6 sm:p-10 shadow-2xl">
+      <div class="rounded-3xl glass-panel border border-slate-800 p-6 sm:p-10 shadow-2xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <!-- Contact Info & Direct Copy -->
           <div class="lg:col-span-5 space-y-6">
             <div>
               <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Get In Touch</span>
               <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Let's Build Together</h2>
               <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
-                Available as an <span class="text-emerald-400 font-semibold">Immediate Joiner</span> and open to relocating to <span class="text-white font-medium">Hyderabad</span> or <span class="text-white font-medium">Bengaluru</span>. Reach out directly via email, phone, or LinkedIn.
+                Available as an <span class="text-emerald-400 font-semibold">Immediate Joiner</span> and open to relocate within India or overseas. Reach out directly via email, phone, or LinkedIn.
               </p>
             </div>
 
             <div class="space-y-3">
-              <!-- Email Copy Card -->
-              <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800 flex items-center justify-between gap-3">
+              <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
                   <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center shrink-0">
                     <i class="fa-regular fa-envelope"></i>
@@ -457,8 +516,7 @@
                 </button>
               </div>
 
-              <!-- Phone Copy Card -->
-              <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800 flex items-center justify-between gap-3">
+              <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                   <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0">
                     <i class="fa-solid fa-phone"></i>
@@ -473,8 +531,7 @@
                 </button>
               </div>
 
-              <!-- LinkedIn Link Card -->
-              <a href="https://www.linkedin.com/in/clement-sahaya-raj-456965225" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-slate-950/60 hover:bg-slate-900 border border-slate-800 hover:border-sky-500/40 flex items-center justify-between gap-3 transition-all group">
+              <a href="https://www.linkedin.com/in/clement-sahaya-raj-456965225" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-slate-950/70 hover:bg-slate-900 border border-slate-800 hover:border-sky-500/40 flex items-center justify-between gap-3 transition-all group">
                 <div class="flex items-center gap-3">
                   <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center shrink-0">
                     <i class="fa-brands fa-linkedin-in"></i>
@@ -489,9 +546,8 @@
             </div>
           </div>
 
-          <!-- Quick Message Form -->
           <div class="lg:col-span-7">
-            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="rounded-2xl bg-slate-950/60 border border-slate-800/90 p-6 space-y-4">
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="rounded-2xl bg-slate-950/70 border border-slate-800/90 p-6 space-y-4">
               <h3 class="text-lg font-semibold text-white">Send a Quick Message</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -505,14 +561,14 @@
               </div>
               <div>
                 <label for="sender-subject" class="block text-xs font-mono text-slate-400 mb-1.5">Role / Opportunity</label>
-                <input id="sender-subject" type="text" required placeholder="Full Stack Software Engineer (.NET / Angular / React)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors" />
+                <input id="sender-subject" type="text" required placeholder="Software Engineer (.NET / Angular / React)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors" />
               </div>
               <div>
                 <label for="sender-message" class="block text-xs font-mono text-slate-400 mb-1.5">Message</label>
                 <textarea id="sender-message" rows="3" required placeholder="Hi Clement, we'd love to discuss an opportunity..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors"></textarea>
               </div>
               <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <span class="text-xs text-slate-500">Opens your default mail client or copies formatted message.</span>
+                <span class="text-xs text-slate-500">Opens your default mail client.</span>
                 <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:from-sky-300 hover:to-indigo-400 text-slate-950 font-semibold text-sm shadow-lg shadow-sky-500/20 transition-all">
                   <i class="fa-solid fa-paper-plane text-xs"></i>
                   <span>Send Message</span>
@@ -528,7 +584,7 @@
   <!-- FOOTER -->
   <footer class="border-t border-slate-800/80 py-8 mt-8 text-center text-xs sm:text-sm text-slate-500">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p>&copy; 2026 Clement Sahaya Raj. Full Stack Software Engineer.</p>
+      <p>&copy; 2026 Clement Sahaya Raj. Built with Three.js.</p>
       <div class="flex items-center gap-5 font-mono text-xs">
         <a href="#hero" class="hover:text-sky-400 transition-colors">Top &uarr;</a>
         <button onclick="openResumeModal()" class="hover:text-sky-400 transition-colors">Resume Preview</button>
@@ -537,7 +593,7 @@
     </div>
   </footer>
 
-  <!-- PROJECT CASE STUDY DETAIL MODAL -->
+  <!-- PROJECT CASE STUDY MODAL -->
   <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
     <div class="bg-slate-900 border border-slate-700/90 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
       <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors">
@@ -550,7 +606,6 @@
   <!-- RESUME PREVIEW & PRINT MODAL -->
   <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/85 backdrop-blur-sm">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Modal Toolbar -->
       <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <i class="fa-solid fa-file-pdf text-sky-400"></i>
@@ -567,34 +622,33 @@
         </div>
       </div>
 
-      <!-- Printable Resume Sheet -->
       <div class="overflow-y-auto p-4 sm:p-8 bg-slate-800/50">
         <div id="printable-resume" class="bg-white text-slate-900 rounded-xl shadow-xl p-6 sm:p-10 max-w-3xl mx-auto text-sm leading-relaxed">
           <div class="border-b-2 border-slate-900 pb-3 mb-4">
             <h1 class="text-2xl font-bold tracking-tight text-slate-950">CLEMENT SAHAYA RAJ</h1>
-            <p class="text-blue-700 font-semibold text-sm mt-0.5">Full Stack Software Engineer | .NET Web API (C#) | Angular | React</p>
+            <p class="text-blue-700 font-semibold text-sm mt-0.5">Software Engineer | .NET Core | C# | Angular | React</p>
             <p class="text-xs text-slate-700 mt-1.5">
-              clementsahayaraj.csr@gmail.com | +91 8903802084 | Tamil Nadu, India (open to relocate to Hyderabad and Bengaluru) | www.linkedin.com/in/clement-sahaya-raj-456965225
+              +91 8903802084 | clementsahayaraj.csr@gmail.com | www.linkedin.com/in/clement-sahaya-raj-456965225
             </p>
-            <p class="text-xs font-bold text-slate-900 mt-1">Availability: Immediate joiner</p>
+            <p class="text-xs font-bold text-slate-900 mt-1">Tamil Nadu, India | Open to relocate within India or overseas | Immediate joiner</p>
           </div>
 
           <div class="mb-4">
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Professional Summary</h2>
             <p class="text-xs text-slate-800">
-              Full Stack Software Engineer with 4 years of experience building enterprise applications, with equal depth in front end (Angular 8/14/16, React 16/18/19, TypeScript, Micro Frontends) and back end (C#, .NET Core / .NET 6+, RESTful APIs, Entity Framework, SQL Server). Owns stories end to end in Agile teams across corporate benefits, insurance and banking domains, using Docker, Azure DevOps CI/CD and GitHub Copilot to deliver faster. Recognized with multiple awards for technical excellence and customer delight.
+              Software Engineer with 4 years of experience building enterprise applications in the corporate benefits, insurance and banking domains. Equally strong in front end (Angular, React, TypeScript, Micro Frontends) and back end (C#, .NET Core / .NET 6+, REST APIs, Entity Framework, SQL Server). Owns stories end to end in Agile teams. Recognized with three company awards.
             </p>
           </div>
 
           <div class="mb-4">
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Technical Skills</h2>
             <div class="space-y-1 text-xs text-slate-800">
-              <p><strong class="text-slate-950">Frontend:</strong> Angular (8/14/16), AngularJS, React (16/18/19), TypeScript, HTML5, CSS3, JavaScript (ES6+), Micro Frontends (Module Federation), Webpack, Monorepo, Redux, Tailwind CSS, styled-components, Material UI (MUI), Bootstrap, Sass, AG Grid, Kendo UI, CoreUI, Chart.js, Storybook, Private Component Libraries (JFrog Artifactory), MSAL</p>
-              <p><strong class="text-slate-950">Backend:</strong> C#, ASP.NET Web API, .NET Core / .NET 6+, .NET Framework 4.8, ASP.NET MVC, RESTful API design, Swagger/OpenAPI, Entity Framework, LINQ, Dependency Injection, async/await</p>
-              <p><strong class="text-slate-950">Databases:</strong> SQL Server, SQL</p>
-              <p><strong class="text-slate-950">Testing:</strong> Jest, React Testing Library, Enzyme, Unit and Integration Testing</p>
-              <p><strong class="text-slate-950">Engineering Practices:</strong> Object-Oriented Programming (OOP), Microservices, Code Reviews, Code Quality (ESLint, SonarQube), Debugging, Performance Tuning, Agile/Scrum</p>
-              <p><strong class="text-slate-950">DevOps &amp; Tools:</strong> Docker, Azure, Azure DevOps (CI/CD), Git, NVM, Bitbucket, GitLab, GitHub, GitHub Copilot, JFrog Artifactory, Jira, Azure Boards, GitLab Boards</p>
+              <p><strong class="text-slate-950">Frontend:</strong> Angular (8, 14, 16), AngularJS, React (16, 18, 19), Next.js, Node.js, TypeScript, JavaScript (ES6+), jQuery, HTML5, CSS3, Micro Frontends (Module Federation), Redux, Webpack, Monorepo, Tailwind CSS, Material UI, Bootstrap, Sass, styled-components, AG Grid, Kendo UI, Kendo ThemeBuilder, CoreUI, Chart.js, Storybook, MSAL</p>
+              <p><strong class="text-slate-950">Backend:</strong> C#, .NET Core / .NET 6+, .NET Framework 4.8, ASP.NET Web API, ASP.NET MVC, RESTful API, Swagger/OpenAPI, Entity Framework, LINQ, Dependency Injection, async/await</p>
+              <p><strong class="text-slate-950">Database:</strong> SQL Server, SQL</p>
+              <p><strong class="text-slate-950">Testing and Quality:</strong> Jest, React Testing Library, Enzyme, Unit and Integration Testing, ESLint, SonarQube</p>
+              <p><strong class="text-slate-950">DevOps and Tools:</strong> AWS (basic), Azure DevOps (CI/CD), Docker, Git, GitHub, GitLab, Bitbucket, Jenkins, GitLab CI, JFrog Artifactory, GitHub Copilot, NVM, Jira, Azure Boards, GitLab Boards</p>
+              <p><strong class="text-slate-950">Practices:</strong> OOP, Microservices, Code Reviews, Debugging, Performance Tuning, Agile/Scrum</p>
             </div>
           </div>
 
@@ -606,69 +660,75 @@
                 <span>04/2024 – 09/2026</span>
               </div>
               <ul class="list-disc pl-4 mt-1 space-y-0.5 text-xs text-slate-800">
-                <li>Built responsive, component-driven front ends in Angular and React, and architected scalable Micro Frontend and full-stack solutions.</li>
-                <li>Developed RESTful Web APIs on .NET Core / .NET 6+ using C# and async/await, with SQL Server and Entity Framework for reliable data access.</li>
-                <li>Owned the full lifecycle of implementation stories, from UI and API design through integration and deployment, for enterprise solutions in complex business domains.</li>
-                <li>Partnered with UI/UX designers and cross-functional teams to turn designs into accessible, production-ready interfaces wired to back-end services.</li>
+                <li>Built responsive, accessible Angular and React applications and architected Micro Frontend and full-stack solutions.</li>
+                <li>Developed RESTful Web APIs with C# and .NET Core / .NET 6+, using Entity Framework and SQL Server. Owned stories from UI and API design through integration, handling application deployments across all stages.</li>
+                <li>Worked closely with clients, business analysts and UX designers to clarify story details and finalize sprint acceptance criteria.</li>
+                <li>Demonstrated completed work to clients across client projects. Led 7 associates on UI work for client proposals, gathering business requirements.</li>
+                <li>Led sprint design, code reviews and debugging, delivering 100% of project milestones on or before deadline.</li>
                 <li>Containerized applications with Docker and used Azure DevOps CI/CD pipelines for build and release.</li>
-                <li>Used GitHub Copilot to accelerate feature development and modernize legacy code, and created standard rules for unit test creation that automated the generation of unit test cases.</li>
-                <li>Maintained code quality with ESLint and SonarQube, managed code across Bitbucket, GitLab and GitHub, and tracked work in Jira, Azure Boards and GitLab Boards.</li>
-                <li>Led sprint design, code reviews and proactive debugging across client applications and databases, delivering 100% of project milestones on or before the deadline.</li>
+                <li>Used GitHub Copilot to speed up development and modernize legacy code, and created rules that automated unit test case generation.</li>
               </ul>
             </div>
 
-            <div>
+            <div class="mb-3">
               <div class="flex justify-between font-bold text-xs text-slate-950">
                 <span>Trainee Software Engineer, Clarium</span>
                 <span>10/2022 – 03/2024</span>
               </div>
               <ul class="list-disc pl-4 mt-1 space-y-0.5 text-xs text-slate-800">
-                <li>Developed web features across the stack using modern JavaScript frameworks, .NET and SQL Server, contributing directly to client deliverables and production enhancements.</li>
-                <li>Wrote unit and integration tests to increase test coverage, and performed performance tuning and debugging to resolve critical bottlenecks.</li>
-                <li>Received multiple internal awards for technical contribution, problem-solving and customer delight.</li>
+                <li>Developed full-stack features with JavaScript frameworks, .NET and SQL Server for client deliverables and production enhancements.</li>
+                <li>Wrote unit and integration tests to raise coverage, and resolved critical performance bottlenecks.</li>
               </ul>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-xs text-slate-950">
+                <span>Intern, Clarium</span>
+                <span>05/2022 – 10/2022</span>
+              </div>
             </div>
           </div>
 
           <div class="mb-4">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Selected Projects</h2>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Projects</h2>
             <div class="space-y-2.5 text-xs text-slate-800">
               <div>
-                <p class="font-bold text-slate-950">Employer Group Benefits &amp; Insurance Portal | Full Stack Developer</p>
-                <p class="italic text-blue-700">Angular 8, AngularJS, .NET 4.8, ASP.NET MVC, Entity Framework, SQL Server, RESTful APIs, Bootstrap</p>
+                <p class="font-bold text-slate-950">Employer Group Benefits &amp; Insurance Portal</p>
+                <p class="italic text-blue-700">Angular 8, AngularJS, .NET 4.8, ASP.NET MVC, Entity Framework, SQL Server, REST APIs, Bootstrap</p>
                 <ul class="list-disc pl-4 mt-0.5 space-y-0.5">
-                  <li>Built dynamic Angular user interfaces and the supporting back-end services for corporate health and coverage benefit products.</li>
-                  <li>Fixed security vulnerabilities reported in penetration testing of the Angular 8 application.</li>
-                  <li>Implemented role-based access control (RBAC) using Angular Auth Guards to securely isolate policy data.</li>
+                  <li>Built dynamic user interfaces and back-end services for corporate health and coverage benefit products.</li>
+                  <li>Fixed security vulnerabilities found in penetration testing and secured policy data with role-based access control (Angular Auth Guards).</li>
                   <li>Improved page-load speed through code splitting, lazy loading and bundle optimization.</li>
-                  <li>Designed the data access layer with Entity Framework and SQL Server for high-throughput data operations and fast query responses.</li>
+                  <li>Designed the data access layer for high-throughput operations and fast query responses.</li>
                 </ul>
               </div>
               <div>
-                <p class="font-bold text-slate-950">Bank &amp; Financial Services Applications | Full Stack Developer</p>
-                <p class="italic text-blue-700">React, Micro Frontends, Module Federation, Redux, .NET Framework, SQL Server, RESTful APIs, Axios, Kendo ThemeBuilder, JFrog Artifactory, Enzyme</p>
+                <p class="font-bold text-slate-950">Bank &amp; Financial Services Applications</p>
+                <p class="italic text-blue-700">React, Module Federation, Redux, .NET Core, Microservices, SQL Server, REST APIs, Axios, Kendo ThemeBuilder, Enzyme</p>
                 <ul class="list-disc pl-4 mt-0.5 space-y-0.5">
-                  <li>Built Micro Frontends with Module Federation, so independently developed React applications could be composed and released separately.</li>
-                  <li>Created a private React library of common UI components and published it to JFrog Artifactory for reuse across applications.</li>
-                  <li>Built standardized, accessible financial UI components with Kendo ThemeBuilder, integrated with .NET REST APIs.</li>
-                  <li>Managed multi-tier global state with Redux and handled external data fetching and error handling with Axios.</li>
-                  <li>Wrote Enzyme unit tests to validate UI states against complex business requirements.</li>
-                  <li>Reduced unit test execution time in the CI pipeline from 27 to 15 minutes (about 44%) by removing unnecessary async calls, timeouts and component mocks.</li>
+                  <li>Handled 21 front-end applications across the banking platform.</li>
+                  <li>Built Micro Frontends so React applications could be developed and released independently.</li>
+                  <li>Developed back-end microservices with .NET Core for banking and financial services applications.</li>
+                  <li>Published a private React component library to JFrog Artifactory for reuse across applications.</li>
+                  <li>Created accessible financial UI components integrated with .NET Core REST APIs, with Redux state management and Axios error handling.</li>
+                  <li>Reduced CI unit test execution time by 44% (27 to 15 minutes) and wrote Enzyme tests for complex business rules.</li>
                 </ul>
               </div>
               <div>
-                <p class="font-bold text-slate-950">Enterprise Automated Testing Tool | Frontend Developer</p>
-                <p class="italic text-blue-700">Angular 16, TypeScript, Material UI, AG Grid, Sass, Reactive Forms</p>
-                <ul class="list-disc pl-4 mt-0.5">
-                  <li>Built component-driven Angular 16 modules with customized AG Grid inline editors, and unified styling through Material UI theme overrides and reusable Sass mixins.</li>
+                <p class="font-bold text-slate-950">Enterprise Automated Testing Tool</p>
+                <p class="italic text-blue-700">Angular 16, TypeScript, Material UI, AG Grid, Sass, Reactive Forms, Chart.js, GitLab</p>
+                <ul class="list-disc pl-4 mt-0.5 space-y-0.5">
+                  <li>Led 5 junior associates in UI/UX design, UI development and code reviews.</li>
+                  <li>Delivered features based on customer needs for this in-house Clarium product.</li>
+                  <li>Built modular Angular components with custom AG Grid inline editors and unified styling with Material UI themes and Sass mixins.</li>
                 </ul>
               </div>
               <div>
-                <p class="font-bold text-slate-950">Emotion AI Content Moderation Platform | Frontend Developer</p>
+                <p class="font-bold text-slate-950">Emotion AI Content Moderation Platform</p>
                 <p class="italic text-blue-700">React, TypeScript, Tailwind CSS, Monorepo, Axios, Redux, Jest</p>
                 <ul class="list-disc pl-4 mt-0.5 space-y-0.5">
-                  <li>Designed a modular monorepo-based platform with React and Tailwind CSS for real-time sentiment analysis visualization.</li>
-                  <li>Integrated AI-assisted coding workflows and achieved 100% UI test coverage with automated Jest unit tests.</li>
+                  <li>Designed a modular monorepo platform to visualize real-time sentiment analysis.</li>
+                  <li>Used AI-assisted coding workflows and achieved 100% UI test coverage with Jest.</li>
                 </ul>
               </div>
             </div>
@@ -678,12 +738,12 @@
             <div>
               <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-1.5">Education</h2>
               <p class="text-xs font-semibold text-slate-950">Master of Computer Applications (MCA)</p>
-              <p class="text-xs text-slate-700">Alagappa University, Tamil Nadu (2023 – 2025, Part-time / Distance)</p>
+              <p class="text-xs text-slate-700">Alagappa University (Part-time), 2023 – 2025</p>
               <p class="text-xs font-semibold text-slate-950 mt-1.5">B.Sc. Information Technology</p>
-              <p class="text-xs text-slate-700">VHNSN College, Tamil Nadu (2019 – 2022)</p>
+              <p class="text-xs text-slate-700">VHNSN College, 2019 – 2022</p>
             </div>
             <div>
-              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-1.5">Awards &amp; Recognition</h2>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-1.5">Awards</h2>
               <ul class="list-disc pl-4 text-xs text-slate-800 space-y-0.5">
                 <li>Customer Delight Award, Clarium (12/2025)</li>
                 <li>Beyond Excellence Award, Clarium (03/2024)</li>
@@ -696,135 +756,126 @@
     </div>
   </div>
 
-  <!-- Application Data & Interactive Logic -->
+  <!-- UI Data & Non-Module Interactivity -->
   <script>
-    // Structured Technical Skills Data
     const skillsData = [
       {
         category: 'frontend',
-        title: 'Frontend Engineering',
+        title: 'Frontend',
         icon: 'fa-solid fa-layer-group',
         accent: 'sky',
         items: [
-          'Angular (8/14/16)', 'AngularJS', 'React (16/18/19)', 'TypeScript', 'HTML5', 'CSS3',
-          'JavaScript (ES6+)', 'Micro Frontends (Module Federation)', 'Webpack', 'Monorepo',
-          'Redux', 'Tailwind CSS', 'styled-components', 'Material UI (MUI)', 'Bootstrap',
-          'Sass', 'AG Grid', 'Kendo UI', 'CoreUI', 'Chart.js', 'Storybook',
-          'Private Component Libraries (JFrog Artifactory)', 'MSAL'
+          'Angular (8, 14, 16)', 'AngularJS', 'React (16, 18, 19)', 'Next.js', 'Node.js',
+          'TypeScript', 'JavaScript (ES6+)', 'jQuery', 'HTML5', 'CSS3',
+          'Micro Frontends (Module Federation)', 'Redux', 'Webpack', 'Monorepo',
+          'Tailwind CSS', 'Material UI', 'Bootstrap', 'Sass', 'styled-components',
+          'AG Grid', 'Kendo UI', 'Kendo ThemeBuilder', 'CoreUI', 'Chart.js', 'Storybook', 'MSAL'
         ]
       },
       {
         category: 'backend',
-        title: 'Backend & API Architecture',
+        title: 'Backend',
         icon: 'fa-solid fa-server',
         accent: 'indigo',
         items: [
-          'C#', 'ASP.NET Web API', '.NET Core / .NET 6+', '.NET Framework 4.8',
-          'ASP.NET MVC', 'RESTful API design', 'Swagger/OpenAPI', 'Entity Framework',
+          'C#', '.NET Core / .NET 6+', '.NET Framework 4.8', 'ASP.NET Web API',
+          'ASP.NET MVC', 'RESTful API', 'Swagger/OpenAPI', 'Entity Framework',
           'LINQ', 'Dependency Injection', 'async/await'
         ]
       },
       {
         category: 'db-testing',
-        title: 'Databases & Automated Testing',
+        title: 'Databases & Testing',
         icon: 'fa-solid fa-database',
         accent: 'cyan',
         items: [
           'SQL Server', 'SQL', 'Jest', 'React Testing Library',
-          'Enzyme', 'Unit and Integration Testing'
+          'Enzyme', 'Unit and Integration Testing', 'ESLint', 'SonarQube'
         ]
       },
       {
         category: 'devops-practices',
-        title: 'DevOps, Tools & Engineering Practices',
+        title: 'DevOps, Tools & Practices',
         icon: 'fa-solid fa-code-branch',
         accent: 'emerald',
         items: [
-          'Docker', 'Azure', 'Azure DevOps (CI/CD)', 'Git', 'NVM', 'Bitbucket',
-          'GitLab', 'GitHub', 'GitHub Copilot', 'JFrog Artifactory', 'Jira',
-          'Azure Boards', 'GitLab Boards', 'Object-Oriented Programming (OOP)',
-          'Microservices', 'Code Reviews', 'Code Quality (ESLint, SonarQube)',
-          'Debugging', 'Performance Tuning', 'Agile/Scrum'
+          'AWS (basic)', 'Azure DevOps (CI/CD)', 'Docker', 'Jenkins', 'GitLab CI',
+          'Git', 'GitHub', 'GitLab', 'Bitbucket', 'JFrog Artifactory',
+          'GitHub Copilot', 'NVM', 'Jira', 'Azure Boards', 'GitLab Boards',
+          'OOP', 'Microservices', 'Code Reviews', 'Debugging', 'Performance Tuning', 'Agile/Scrum'
         ]
       }
     ];
 
-    // Structured Projects Data
     const projectsData = [
       {
         id: 'benefits-portal',
         title: 'Employer Group Benefits & Insurance Portal',
-        role: 'Full Stack Developer',
         domain: 'Corporate Healthcare & Insurance',
         tags: ['fullstack', 'angular'],
-        tech: ['Angular 8', 'AngularJS', '.NET 4.8', 'ASP.NET MVC', 'Entity Framework', 'SQL Server', 'RESTful APIs', 'Bootstrap'],
-        summary: 'Enterprise corporate health and coverage benefits platform engineered with dynamic Angular interfaces, hardened RBAC security, and high-throughput .NET/SQL Server data layers.',
+        tech: ['Angular 8', 'AngularJS', '.NET 4.8', 'ASP.NET MVC', 'Entity Framework', 'SQL Server', 'REST APIs', 'Bootstrap'],
+        summary: 'Enterprise corporate health and coverage benefits portal built with dynamic Angular interfaces, hardened RBAC security, and high-throughput .NET/SQL Server data layers.',
         highlights: [
-          'Built dynamic Angular user interfaces and the supporting back-end services for corporate health and coverage benefit products.',
-          'Fixed security vulnerabilities reported in penetration testing of the Angular 8 application.',
-          'Implemented role-based access control (RBAC) using Angular Auth Guards to securely isolate policy data.',
+          'Built dynamic user interfaces and back-end services for corporate health and coverage benefit products.',
+          'Fixed security vulnerabilities found in penetration testing and secured policy data with role-based access control (Angular Auth Guards).',
           'Improved page-load speed through code splitting, lazy loading and bundle optimization.',
-          'Designed the data access layer with Entity Framework and SQL Server for high-throughput data operations and fast query responses.'
+          'Designed the data access layer for high-throughput operations and fast query responses.'
         ]
       },
       {
         id: 'banking-mfe',
         title: 'Bank & Financial Services Applications',
-        role: 'Full Stack Developer',
         domain: 'Banking & Financial Services',
         tags: ['fullstack', 'react'],
-        tech: ['React', 'Micro Frontends', 'Module Federation', 'Redux', '.NET Framework', 'SQL Server', 'RESTful APIs', 'Axios', 'Kendo ThemeBuilder', 'JFrog Artifactory', 'Enzyme'],
-        summary: 'Federated micro-frontend architecture and shared private UI library powering modular banking applications, reducing CI test execution time by ~44%.',
+        tech: ['React', 'Module Federation', 'Redux', '.NET Core', 'Microservices', 'SQL Server', 'REST APIs', 'Axios', 'Kendo ThemeBuilder', 'Enzyme', 'JFrog Artifactory'],
+        summary: 'Federated micro-frontend architecture and private UI library spanning 21 front-end banking applications, reducing CI test execution time by 44%.',
         highlights: [
-          'Built Micro Frontends with Module Federation, so independently developed React applications could be composed and released separately.',
-          'Created a private React library of common UI components and published it to JFrog Artifactory for reuse across applications.',
-          'Built standardized, accessible financial UI components with Kendo ThemeBuilder, integrated with .NET REST APIs.',
-          'Managed multi-tier global state with Redux and handled external data fetching and error handling with Axios.',
-          'Wrote Enzyme unit tests to validate UI states against complex business requirements.',
-          'Reduced unit test execution time in the CI pipeline from 27 to 15 minutes (about 44%) by removing unnecessary async calls, timeouts and component mocks.'
+          'Handled 21 front-end applications across the banking platform.',
+          'Built Micro Frontends so React applications could be developed and released independently.',
+          'Developed back-end microservices with .NET Core for banking and financial services applications.',
+          'Published a private React component library to JFrog Artifactory for reuse across applications.',
+          'Created accessible financial UI components integrated with .NET Core REST APIs, with Redux state management and Axios error handling.',
+          'Reduced CI unit test execution time by 44% (27 to 15 minutes) and wrote Enzyme tests for complex business rules.'
         ]
       },
       {
         id: 'automated-testing',
         title: 'Enterprise Automated Testing Tool',
-        role: 'Frontend Developer',
-        domain: 'Enterprise Quality Engineering',
+        domain: 'In-House Clarium Product',
         tags: ['angular'],
-        tech: ['Angular 16', 'TypeScript', 'Material UI', 'AG Grid', 'Sass', 'Reactive Forms'],
+        tech: ['Angular 16', 'TypeScript', 'Material UI', 'AG Grid', 'Sass', 'Reactive Forms', 'Chart.js', 'GitLab'],
         summary: 'Component-driven Angular 16 test management suite featuring customized AG Grid inline editing and unified Material UI theming.',
         highlights: [
-          'Built component-driven Angular 16 modules with customized AG Grid inline editors, and unified styling through Material UI theme overrides and reusable Sass mixins.'
+          'Led 5 junior associates in UI/UX design, UI development and code reviews.',
+          'Delivered features based on customer needs for this in-house Clarium product.',
+          'Built modular Angular components with custom AG Grid inline editors and unified styling with Material UI themes and Sass mixins.'
         ]
       },
       {
         id: 'emotion-ai',
         title: 'Emotion AI Content Moderation Platform',
-        role: 'Frontend Developer',
         domain: 'AI & Real-Time Analytics',
         tags: ['react'],
         tech: ['React', 'TypeScript', 'Tailwind CSS', 'Monorepo', 'Axios', 'Redux', 'Jest'],
-        summary: 'Modular monorepo analytics dashboard for real-time sentiment visualization backed by AI-assisted workflows and 100% Jest UI test coverage.',
+        summary: 'Modular monorepo platform for real-time sentiment analysis visualization backed by AI-assisted workflows and 100% Jest UI test coverage.',
         highlights: [
-          'Designed a modular monorepo-based platform with React and Tailwind CSS for real-time sentiment analysis visualization.',
-          'Integrated AI-assisted coding workflows and achieved 100% UI test coverage with automated Jest unit tests.'
+          'Designed a modular monorepo platform to visualize real-time sentiment analysis.',
+          'Used AI-assisted coding workflows and achieved 100% UI test coverage with Jest.'
         ]
       }
     ];
 
-    // Render Technical Skills Cards
     function renderSkills(filter = 'all') {
       const grid = document.getElementById('skills-grid');
       const filtered = filter === 'all' ? skillsData : skillsData.filter(s => s.category === filter);
-
       const accentMap = {
         sky: 'text-sky-400 bg-sky-500/10 border-sky-500/20',
         indigo: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
         cyan: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
         emerald: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
       };
-
       grid.innerHTML = filtered.map(group => `
-        <div class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-slate-700 p-6 transition-all">
+        <div class="tilt-card rounded-2xl glass-panel border border-slate-800/90 hover:border-slate-700 p-6">
           <div class="flex items-center gap-3 mb-4">
             <div class="w-10 h-10 rounded-xl border flex items-center justify-center ${accentMap[group.accent]}">
               <i class="${group.icon}"></i>
@@ -840,25 +891,20 @@
           </div>
         </div>
       `).join('');
+      attachTiltListeners();
     }
 
-    // Render Selected Projects Cards
     function renderProjects(filter = 'all') {
       const grid = document.getElementById('projects-grid');
       const filtered = filter === 'all' ? projectsData : projectsData.filter(p => p.tags.includes(filter));
-
       grid.innerHTML = filtered.map(proj => `
-        <article class="rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800/90 hover:border-sky-500/40 p-6 flex flex-col justify-between transition-all group hover:-translate-y-1">
+        <article class="tilt-card rounded-2xl glass-panel border border-slate-800/90 hover:border-sky-500/40 p-6 flex flex-col justify-between group">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-xs font-mono text-sky-400">${proj.domain}</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700/70">${proj.role}</span>
             </div>
-
             <h3 class="text-xl font-bold text-white group-hover:text-sky-300 transition-colors">${proj.title}</h3>
             <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">${proj.summary}</p>
-
-            <!-- Key Highlights Preview (First 2) -->
             <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-400">
               ${proj.highlights.slice(0, 2).map(h => `
                 <li class="flex items-start gap-2">
@@ -868,7 +914,6 @@
               `).join('')}
             </ul>
           </div>
-
           <div class="mt-6 pt-4 border-t border-slate-800/80">
             <div class="flex flex-wrap gap-1.5 mb-4">
               ${proj.tech.map(t => `
@@ -877,7 +922,6 @@
                 </span>
               `).join('')}
             </div>
-
             <button onclick="openProjectModal('${proj.id}')" class="w-full py-2.5 px-4 rounded-xl bg-slate-800/90 hover:bg-sky-500/20 text-sky-400 border border-slate-700 hover:border-sky-500/40 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-all">
               <span>View Full Case Study (${proj.highlights.length} Highlights)</span>
               <i class="fa-solid fa-up-right-from-square text-xs"></i>
@@ -885,9 +929,27 @@
           </div>
         </article>
       `).join('');
+      attachTiltListeners();
     }
 
-    // Skill Tab Event Delegation
+    function attachTiltListeners() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        if (card.dataset.tiltBound) return;
+        card.dataset.tiltBound = 'true';
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -3.5;
+          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 3.5;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+        });
+      });
+    }
+
     document.getElementById('skill-filters').addEventListener('click', (e) => {
       const btn = e.target.closest('.skill-tab');
       if (!btn) return;
@@ -900,7 +962,6 @@
       renderSkills(btn.dataset.filter);
     });
 
-    // Project Tab Event Delegation
     document.getElementById('project-filters').addEventListener('click', (e) => {
       const btn = e.target.closest('.proj-tab');
       if (!btn) return;
@@ -913,23 +974,19 @@
       renderProjects(btn.dataset.projFilter);
     });
 
-    // Project Case Study Modal Controls
     function openProjectModal(projectId) {
       const proj = projectsData.find(p => p.id === projectId);
       if (!proj) return;
-      const body = document.getElementById('project-modal-body');
-      body.innerHTML = `
-        <span class="text-xs font-mono uppercase tracking-wider text-sky-400">${proj.domain} &bull; ${proj.role}</span>
+      document.getElementById('project-modal-body').innerHTML = `
+        <span class="text-xs font-mono uppercase tracking-wider text-sky-400">${proj.domain}</span>
         <h3 class="text-2xl font-bold text-white mt-1 pr-8">${proj.title}</h3>
         <p class="text-sm text-slate-300 mt-3 leading-relaxed">${proj.summary}</p>
-
         <div class="mt-5">
           <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Technology Stack</h4>
           <div class="flex flex-wrap gap-2">
             ${proj.tech.map(t => `<span class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono text-indigo-300">${t}</span>`).join('')}
           </div>
         </div>
-
         <div class="mt-6">
           <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">Key Engineering Contributions</h4>
           <ul class="space-y-3 text-sm text-slate-200">
@@ -953,7 +1010,6 @@
       modal.classList.remove('flex');
     }
 
-    // Resume Preview & Print Modal Controls
     function openResumeModal() {
       const modal = document.getElementById('resume-modal');
       modal.classList.remove('hidden');
@@ -979,26 +1035,17 @@
         <head>
           <title>Clement Sahaya Raj - Resume</title>
           <script src="https://cdn.tailwindcss.com"><\/script>
-          <style>
-            @media print {
-              body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            }
-          </style>
+          <style>@media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }</style>
         </head>
         <body class="bg-white text-slate-900 p-8 font-sans">
           ${resumeHtml}
-          <script>
-            window.onload = function() {
-              setTimeout(function() { window.print(); }, 400);
-            };
-          <\/script>
+          <script>window.onload = function() { setTimeout(function() { window.print(); }, 400); };<\/script>
         </body>
         </html>
       `);
       printWin.document.close();
     }
 
-    // Clipboard Copy Helper (using document.execCommand for iFrame compatibility)
     function copyToClipboard(text, label) {
       const tempInput = document.createElement('textarea');
       tempInput.value = text;
@@ -1008,14 +1055,13 @@
       tempInput.select();
       try {
         document.execCommand('copy');
-        showToast(`${label} copied to clipboard: ${text}`, 'success');
+        showToast(`${label} copied: ${text}`, 'success');
       } catch (err) {
         showToast(`Unable to copy ${label}.`, 'error');
       }
       document.body.removeChild(tempInput);
     }
 
-    // Custom Toast Notification System
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
@@ -1023,60 +1069,368 @@
       toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900/95 border border-slate-700 text-slate-100 text-xs sm:text-sm shadow-2xl backdrop-blur-md transition-all duration-300 translate-y-2 opacity-0';
       toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
       container.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-2', 'opacity-0');
-      });
-
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
       setTimeout(() => {
         toast.classList.add('translate-y-2', 'opacity-0');
         setTimeout(() => toast.remove(), 300);
       }, 3200);
     }
 
-    // Interactive Contact Form Handler
     function handleContactSubmit(e) {
       e.preventDefault();
       const name = document.getElementById('sender-name').value.trim();
       const email = document.getElementById('sender-email').value.trim();
       const subject = document.getElementById('sender-subject').value.trim();
       const message = document.getElementById('sender-message').value.trim();
-
       const mailtoBody = encodeURIComponent(`Hi Clement,\n\n${message}\n\nBest regards,\n${name} (${email})`);
-      const mailtoLink = `mailto:clementsahayaraj.csr@gmail.com?subject=${encodeURIComponent(subject)}&body=${mailtoBody}`;
-
+      window.location.href = `mailto:clementsahayaraj.csr@gmail.com?subject=${encodeURIComponent(subject)}&body=${mailtoBody}`;
       showToast('Opening mail client for clementsahayaraj.csr@gmail.com...', 'success');
-      window.location.href = mailtoLink;
     }
 
-    // Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-    function closeMobileMenu() {
-      mobileMenu.classList.add('hidden');
-    }
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    function closeMobileMenu() { mobileMenu.classList.add('hidden'); }
 
-    // Close modals on backdrop click or Escape key
-    document.getElementById('project-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'project-modal') closeProjectModal();
-    });
-    document.getElementById('resume-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'resume-modal') closeResumeModal();
-    });
+    document.getElementById('project-modal').addEventListener('click', (e) => { if (e.target.id === 'project-modal') closeProjectModal(); });
+    document.getElementById('resume-modal').addEventListener('click', (e) => { if (e.target.id === 'resume-modal') closeResumeModal(); });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeProjectModal();
-        closeResumeModal();
-      }
+      if (e.key === 'Escape') { closeProjectModal(); closeResumeModal(); }
     });
 
-    // Initialize Dynamic Sections
     window.addEventListener('DOMContentLoaded', () => {
       renderSkills('all');
       renderProjects('all');
+      attachTiltListeners();
+    });
+  </script>
+
+  <!-- Three.js ES-Module Scenes (Option A: Spatial Architecture & Node Mesh + Ambient Particle Field) -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    /* =========================================================================
+       1. FULL-PAGE AMBIENT PARTICLE FIELD
+       ========================================================================= */
+    const bgCanvas = document.getElementById('bg-canvas');
+    const bgRenderer = new THREE.WebGLRenderer({ canvas: bgCanvas, antialias: true, alpha: true });
+    bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    bgRenderer.setSize(window.innerWidth, window.innerHeight);
+
+    const bgScene = new THREE.Scene();
+    const bgCamera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    bgCamera.position.z = 38;
+
+    const particleCount = 650;
+    const positions = new Float32Array(particleCount * 3);
+    const colors = new Float32Array(particleCount * 3);
+    const skyColor = new THREE.Color(0x38bdf8);
+    const indigoColor = new THREE.Color(0x818cf8);
+
+    for (let i = 0; i < particleCount; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 90;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 70;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 50;
+      const mixed = skyColor.clone().lerp(indigoColor, Math.random());
+      colors[i * 3] = mixed.r;
+      colors[i * 3 + 1] = mixed.g;
+      colors[i * 3 + 2] = mixed.b;
+    }
+
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    const particleMat = new THREE.PointsMaterial({
+      size: 0.22,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.55,
+      blending: THREE.AdditiveBlending
+    });
+    const bgParticles = new THREE.Points(particleGeo, particleMat);
+    bgScene.add(bgParticles);
+
+    /* =========================================================================
+       2. INTERACTIVE HERO 3D SPATIAL ARCHITECTURE TOPOLOGY
+       ========================================================================= */
+    const container = document.getElementById('hero-3d-container');
+    const heroScene = new THREE.Scene();
+    const heroCamera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+    heroCamera.position.set(0, 2.2, 11.5);
+
+    const heroRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    heroRenderer.setSize(container.clientWidth, container.clientHeight);
+    container.appendChild(heroRenderer.domElement);
+
+    const controls = new OrbitControls(heroCamera, heroRenderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.7;
+
+    // Lighting
+    heroScene.add(new THREE.AmbientLight(0xffffff, 0.7));
+    const pointLightA = new THREE.PointLight(0x38bdf8, 2.5, 30);
+    pointLightA.position.set(6, 6, 8);
+    heroScene.add(pointLightA);
+    const pointLightB = new THREE.PointLight(0x818cf8, 2.2, 30);
+    pointLightB.position.set(-6, -4, 6);
+    heroScene.add(pointLightB);
+
+    // Subtle Outer Wireframe Cage
+    const cageGeo = new THREE.IcosahedronGeometry(5.1, 1);
+    const cageMat = new THREE.MeshBasicMaterial({
+      color: 0x334155,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.22
+    });
+    const cage = new THREE.Mesh(cageGeo, cageMat);
+    heroScene.add(cage);
+
+    // Architecture Nodes Data
+    const nodesData = [
+      {
+        id: 'api',
+        label: '.NET Core / API Gateway',
+        tag: 'Backend Core',
+        desc: 'C#, .NET Core / .NET 6+, ASP.NET Web API, Entity Framework, LINQ & RESTful microservices.',
+        color: 0x818cf8,
+        pos: [0, 0, 0],
+        size: 0.68
+      },
+      {
+        id: 'react',
+        label: 'React MFEs (21 Apps)',
+        tag: 'Micro Frontends',
+        desc: 'React 16/18/19, Module Federation, Redux, Tailwind CSS, Jest (100% coverage) & CI -44%.',
+        color: 0x38bdf8,
+        pos: [-3.2, 1.5, 1.2],
+        size: 0.52
+      },
+      {
+        id: 'angular',
+        label: 'Angular 8 / 14 / 16',
+        tag: 'Enterprise UI',
+        desc: 'Dynamic portals, Auth Guards RBAC, Material UI, AG Grid inline editors & Sass mixins.',
+        color: 0xf43f5e,
+        pos: [3.1, 1.4, 0.9],
+        size: 0.50
+      },
+      {
+        id: 'sql',
+        label: 'SQL Server',
+        tag: 'Data Layer',
+        desc: 'High-throughput relational storage, Entity Framework data access & query optimization.',
+        color: 0x22d3ee,
+        pos: [0, -2.8, 0.8],
+        size: 0.48
+      },
+      {
+        id: 'jfrog',
+        label: 'JFrog Artifactory',
+        tag: 'Shared UI Library',
+        desc: 'Private React component library published & consumed across banking micro frontends.',
+        color: 0x34d399,
+        pos: [-2.4, -1.5, -1.6],
+        size: 0.44
+      },
+      {
+        id: 'devops',
+        label: 'Docker & Azure DevOps',
+        tag: 'CI/CD Pipeline',
+        desc: 'Containerized builds, automated unit test rules, SonarQube quality & multi-stage releases.',
+        color: 0xfbbf24,
+        pos: [2.5, -1.4, -1.5],
+        size: 0.44
+      }
+    ];
+
+    const connections = [
+      ['react', 'api'],
+      ['angular', 'api'],
+      ['api', 'sql'],
+      ['react', 'jfrog'],
+      ['jfrog', 'api'],
+      ['api', 'devops'],
+      ['angular', 'devops']
+    ];
+
+    const nodeMeshes = [];
+    const nodeMap = {};
+
+    // Helper: create crisp CanvasTexture label sprite
+    function createLabelSprite(text, colorHex) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 360;
+      canvas.height = 68;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+      ctx.strokeStyle = '#' + colorHex.toString(16).padStart(6, '0');
+      ctx.lineWidth = 3;
+      const r = 16;
+      ctx.beginPath();
+      ctx.roundRect(8, 8, canvas.width - 16, canvas.height - 16, r);
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = 'bold 24px Inter, sans-serif';
+      ctx.fillStyle = '#f8fafc';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 1);
+      const texture = new THREE.CanvasTexture(canvas);
+      const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false });
+      const sprite = new THREE.Sprite(spriteMat);
+      sprite.scale.set(2.9, 0.56, 1);
+      return sprite;
+    }
+
+    // Build Nodes
+    nodesData.forEach(data => {
+      const geo = new THREE.OctahedronGeometry(data.size, 1);
+      const mat = new THREE.MeshStandardMaterial({
+        color: data.color,
+        emissive: data.color,
+        emissiveIntensity: 0.38,
+        roughness: 0.25,
+        metalness: 0.6
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(...data.pos);
+      mesh.userData = data;
+      heroScene.add(mesh);
+
+      // Glow Ring
+      const ringGeo = new THREE.RingGeometry(data.size * 1.25, data.size * 1.4, 32);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: data.color,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.35
+      });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      mesh.add(ring);
+
+      // Label Sprite
+      const label = createLabelSprite(data.label, data.color);
+      label.position.set(0, data.size + 0.62, 0);
+      mesh.add(label);
+
+      nodeMeshes.push(mesh);
+      nodeMap[data.id] = mesh;
+    });
+
+    // Build Edges + Animated Data Packets
+    const packets = [];
+    const packetGeo = new THREE.SphereGeometry(0.08, 12, 12);
+
+    connections.forEach(([fromId, toId], idx) => {
+      const fromPos = nodeMap[fromId].position;
+      const toPos = nodeMap[toId].position;
+      const lineGeo = new THREE.BufferGeometry().setFromPoints([fromPos, toPos]);
+      const lineMat = new THREE.LineBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.32
+      });
+      const line = new THREE.Line(lineGeo, lineMat);
+      heroScene.add(line);
+
+      const packetMat = new THREE.MeshBasicMaterial({ color: idx % 2 === 0 ? 0x38bdf8 : 0x818cf8 });
+      const packet = new THREE.Mesh(packetGeo, packetMat);
+      heroScene.add(packet);
+      packets.push({
+        mesh: packet,
+        from: fromPos,
+        to: toPos,
+        t: Math.random(),
+        speed: 0.004 + Math.random() * 0.004
+      });
+    });
+
+    // Raycasting for Click & Hover
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const hudTitle = document.getElementById('hud-title');
+    const hudDesc = document.getElementById('hud-desc');
+    const hudTag = document.getElementById('hud-tag');
+    let activeNode = nodeMeshes[0];
+
+    function updatePointer(event) {
+      const rect = heroRenderer.domElement.getBoundingClientRect();
+      pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+    }
+
+    heroRenderer.domElement.addEventListener('pointermove', (event) => {
+      updatePointer(event);
+      raycaster.setFromCamera(pointer, heroCamera);
+      const intersects = raycaster.intersectObjects(nodeMeshes, false);
+      container.style.cursor = intersects.length > 0 ? 'pointer' : 'grab';
+    });
+
+    heroRenderer.domElement.addEventListener('click', (event) => {
+      updatePointer(event);
+      raycaster.setFromCamera(pointer, heroCamera);
+      const intersects = raycaster.intersectObjects(nodeMeshes, false);
+      if (intersects.length > 0) {
+        activeNode = intersects[0].object;
+        const d = activeNode.userData;
+        hudTag.textContent = d.tag;
+        hudTitle.textContent = d.label;
+        hudDesc.textContent = d.desc;
+      }
+    });
+
+    // Animation Loop
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsed = clock.getElapsedTime();
+
+      // Ambient background drift
+      bgParticles.rotation.y = elapsed * 0.025;
+      bgParticles.rotation.x = Math.sin(elapsed * 0.015) * 0.08;
+      bgRenderer.render(bgScene, bgCamera);
+
+      // Hero topology motion
+      cage.rotation.y = -elapsed * 0.08;
+      nodeMeshes.forEach((mesh, idx) => {
+        mesh.rotation.y = elapsed * 0.5 + idx;
+        mesh.rotation.x = elapsed * 0.25;
+        const isSelected = mesh === activeNode;
+        const targetScale = isSelected ? 1.24 + Math.sin(elapsed * 4) * 0.05 : 1.0;
+        mesh.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.1);
+        mesh.children[0].lookAt(heroCamera.position);
+      });
+
+      // Animate data packets along edges
+      packets.forEach(p => {
+        p.t += p.speed;
+        if (p.t > 1) p.t = 0;
+        p.mesh.position.lerpVectors(p.from, p.to, p.t);
+      });
+
+      controls.update();
+      heroRenderer.render(heroScene, heroCamera);
+    }
+    animate();
+
+    // Resize Handler
+    window.addEventListener('resize', () => {
+      bgCamera.aspect = window.innerWidth / window.innerHeight;
+      bgCamera.updateProjectionMatrix();
+      bgRenderer.setSize(window.innerWidth, window.innerHeight);
+
+      if (container.clientWidth > 0 && container.clientHeight > 0) {
+        heroCamera.aspect = container.clientWidth / container.clientHeight;
+        heroCamera.updateProjectionMatrix();
+        heroRenderer.setSize(container.clientWidth, container.clientHeight);
+      }
     });
   </script>
 </body>
